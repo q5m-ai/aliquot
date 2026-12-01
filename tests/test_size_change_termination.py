@@ -112,6 +112,40 @@ class SizeChangeTerminationTests(unittest.TestCase):
             if other == c:
                 self.assertEqual((aa, bb), (a - 1, b - 1))
 
+    def test_mod_five_returns_require_the_intermediate_prime(self):
+        edges = set()
+        for p in range(1, 5):  # All possible residues of a prime above 31.
+            q_a = (7*p + 13) * pow(6, -1, 5) % 5
+            r_b = (7*p + 13) * pow(2, -1, 5) % 5
+            q_b = (7*p + 17) * pow(6, -1, 5) % 5
+            if q_a:
+                edges.add((p, 'A', q_a))
+            if r_b and q_b:
+                edges.add((p, 'B', q_b))
+        self.assertEqual(edges, {(2, 'A', 2), (2, 'B', 1), (3, 'A', 4),
+                                 (3, 'B', 3), (4, 'A', 1)})
+
+        # The apparent 1 -> 4 edge in B can have prime endpoints but not a prime r.
+        p, q = 151, 179
+        self.assertTrue(sct.is_prime(p) and sct.is_prime(q))
+        self.assertEqual(7*p + 17, 6*q)
+        self.assertEqual(7*p + 13, 2 * (5 * 107))
+        self.assertIsNone(sct.guarded_return(p))
+
+    def test_issue_22_switch_then_exit_is_an_actual_aliquot_path(self):
+        # Equation (16) at v=1770; two returns, then one step out of core <=19.
+        p, q, r, z = 1_529_387, 1_784_287, 6_245_011, 2_081_671
+        self.assertEqual(sct.guarded_return(p), (q, (18*p, 18*q)))
+        self.assertEqual(sct.guarded_return(q), (z, (18*q, 6*r, 18*z)))
+        self.assertEqual(z % 5, 1)
+        self.assertIsNone(sct.guarded_return(z))
+
+        end = 2 * 3 * 5 * 37 * 39_383
+        path = (18*p, 18*q, 6*r, 18*z, end)
+        for n, m in zip(path, path[1:]):
+            self.assertEqual(sct.divisor_pair_sum(n), m)
+        self.assertEqual(sct.bounded_core(end, 1110), (1110, 39_383))
+
     def test_simultaneous_budget_recharge_is_real_but_not_closed(self):
         self.assertEqual(sct.guarded_return(107), (127, (1926, 2286)))
         self.assertEqual(sct.active_budget(107), (13, 3, 1))

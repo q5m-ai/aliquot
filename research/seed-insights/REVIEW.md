@@ -6,7 +6,7 @@
 None supplies an orbit-wise bound for arbitrary starts, a global descending
 quantity, or one seed with a rigorously repeatable escape mechanism.
 
-The most concrete positive result is the **size-change certificate for prime
+The most concrete positive result of the original five attempts was the **size-change certificate for prime
 cofactors with cores at most 17**. The other principal additions are scoped
 obstructions to proposed methods. They are worth retaining to prevent false
 proofs, but are not evidence of a breakthrough or evidence for either truth
@@ -26,7 +26,7 @@ reproduction is a separate acceptance check, not certification of those proofs.
 | [Noether symmetry](../approaches/noether-symmetry/REPORT.md) | Actual guarded 84-core edges can replenish a proposed 3-adic resource by any prescribed amount. This rules out every nonincreasing height `a log(u+4)+b v_3(u+4)` with `a>0` on all such edges. A separate CRT argument rules out closure of unbounded finite unions of the specified prime-core progression families. | Valid, narrowly scoped negative results. The variational lift has an auxiliary conserved current, but it does not bound the arithmetic state. The useful prime-only denominator argument was already in the repository. No conservation-based solution emerged. |
 | [Small-gain feedback](../approaches/small-gain-feedback/REPORT.md) | A composite-aware finite-graph gain condition implies boundedness when all its arithmetic hypotheses hold. Around chosen cores `20→4→20`, arbitrarily large finite amplification is possible despite bare gain `33/40<1`. | The comparison theorem is sound as a conditional statement. Its missing uniform cofactor bounds are not supplied. The middle term also has a 20-core: this is not a lost-driver restoration theorem. Core return does not regenerate the entry conditions. |
 | [Error-correcting syndromes](../approaches/error-correcting-syndromes/REPORT.md) | Every realized fixed residue signature of `n, sigma(n), s(n)`, even with the stated finite valuation constraints, is compatible with arbitrarily large abundancy. A complete criterion identifies which affine prime models evade every fixed finite sieve. | A genuine obstruction to these finite signatures, not to all adaptive or factorization-aware arguments. The proposed coding residual neither reconstructs future factors nor provides a bounded error budget. The sieve criterion overlaps the symbolic report exactly. |
-| [Size-change termination](../approaches/size-change-termination/REPORT.md) | A present-state lexicographic rank strictly decreases on every internal aliquot edge above 527 whose endpoints have a prime cofactor and core at most 17. The first unresolved core, 18, has an explicit two-branch return and a necessary balanced-valuation law. | The strongest concrete positive certificate in this batch. The finite domain of cores still represents infinitely many integers. However, arbitrary trajectories are not confined to it; leaving it is not resolution. The core-18 calculation narrows a question but does not close it. |
+| [Size-change termination](../approaches/size-change-termination/REPORT.md) | A present-state lexicographic rank strictly decreases on every internal aliquot edge above 527 whose endpoints have a prime cofactor and core at most 17. The original report reduced core 18 to two possible returns and a necessary balanced-valuation law. | The strongest concrete positive certificate in this batch. The finite domain of cores still represents infinitely many integers. However, arbitrary trajectories are not confined to it; leaving it is not resolution. The later modulo-5 argument below settles that restricted case. |
 | [Symbolic dynamics](../approaches/symbolic-dynamics/REPORT.md) | Arbitrarily long actual growing prefixes can remain divisible by any fixed modulus. Thus even the complete valid finite-word language of the specified abundance/residue code cannot exclude the constant growing word. The 120-core affine model has compatible profinite paths but no infinite all-prime positive-integer lift. | Sound diagnostics against an invalid compactness or finite-state argument. The growing-word result adapts Lenstra's existing construction. The affine-sieve theorem duplicates the coding report. No lifting or descent theorem for actual unrestricted orbits was found. |
 
 ## The positive certificate, stated without overstating coverage
@@ -70,9 +70,10 @@ with a smaller rank. The cutoff 17 is not proved optimal.
 
 This is a concrete deduction relative to the inspected repository, using
 its established affine/valuation ideas. Historical novelty is unassessed.
-The more ambitious continuation remains an arithmetically guarded switching
-problem: its balanced recharges and intermediate primality conditions are
-not controlled indefinitely.
+After this review, [issue #22](https://github.com/q5m-ai/aliquot/issues/22)
+settled the switching problem left by the original report. Testing the
+intermediate prime modulo 5 [extends the exclusion to cores at most 19](../approaches/size-change-termination/REPORT.md#the-core-19-theorem);
+it does not extend the rank above or bound unrestricted orbits.
 
 ## The common obstacle is still present
 
@@ -138,9 +139,9 @@ launched during this review.
 
 The 20 worker artifacts (five reports, five programs, five evidence files,
 and five test files) were copied byte-for-byte into this checkout. Their
-hashes are in [`artifacts.json`](artifacts.json); the worker files were not
-edited. The original reports retain their original verification claims,
-including incomplete/time-limited runs; this review does not rewrite them.
+hashes are in [`artifacts.json`](artifacts.json) and describe the
+[original snapshot](README.md#result-handling), before the core-19 follow-up.
+The verification claims below refer to that snapshot.
 
 From the repository root:
 

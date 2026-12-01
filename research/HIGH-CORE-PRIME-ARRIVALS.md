@@ -1,6 +1,6 @@
 # Where must large primes enter an escaping aliquot orbit?
 
-Take the [core-19 result in issue #22](https://github.com/q5m-ai/aliquot/issues/22) as given. Its modulo-5 obstruction forces an orbit **out of** a set of factorizations, not down in value. Here is a first return that illustrates the difference:
+The [core-19 theorem](approaches/size-change-termination/REPORT.md#the-core-19-theorem) forces an escaping orbit **out of** a set of factorizations, not down in value. Here is a first return that illustrates the difference:
 
 $$
 18\cdot251\ \longrightarrow\ 90\cdot59\ \longrightarrow\ 90\cdot97
@@ -22,7 +22,7 @@ In particular, arbitrarily large primes must enter at high sources: on these edg
 
 ### Proof: follow the largest prime from one high source to the next
 
-An escaping orbit has distinct terms and tends to infinity. Suppose that both kinds of edge have $q\le B$ on one such orbit. Work far enough along it that all low terms $bq$ have $q>\max(B,50)$; this is possible since $b\le19$. By issue #22 there are infinitely many high terms. We need two facts about what can happen **between** them.
+An escaping orbit has distinct terms and tends to infinity. Suppose that both kinds of edge have $q\le B$ on one such orbit. Work far enough along it that all low terms $bq$ have $q>\max(B,50)$; this is possible since $b\le19$. By the core-19 theorem there are infinitely many high terms. We need two facts about what can happen **between** them.
 
 **Entry into cores 6, 12 or 18.** Suppose a high $n=ap$ maps to $bq$ with $b\in\{6,12,18\}$. If $q>p$ this is already an edge of the first kind. If $q\le p$, scale each proper divisor of $a$ by $p$ and add the distinct proper divisor 1. This works even if $p\mid a$, and gives
 

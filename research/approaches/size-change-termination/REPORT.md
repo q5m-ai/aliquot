@@ -3,48 +3,30 @@
 ## 1. Verdict
 
 **Unresolved. No candidate proof or disproof of the Catalan–Dickson conjecture
-is obtained.** There is no certified escaping seed. The mathematical statements
-below have written proofs, but have not had independent mathematical review or
-proof-assistant verification.
+is obtained.** There is no certified escaping seed. The restricted results
+below have written proofs, not proof-assistant verification.
 
 For `n>=1`, let `sigma(n)` be the sum of its positive divisors and let
 `s(n)=sigma(n)-n`. Iterate while positive, with `s(1)=0` and `s(0)` undefined.
 The target conjecture says that every positive starting integer reaches zero
 or eventually enters a positive cycle, including a perfect fixed point.
 
-The strongest positive result of this attempt is a genuine two-coordinate
-size-change certificate on a restricted, infinite arithmetic domain:
+> **Restricted theorem (cores at most 19).** If every sufficiently late
+> positive term of an aliquot orbit has the form `n = a p`, with
+> `1 <= a <= 19` and `p` prime, then the orbit terminates or repeats.
 
-> **Restricted theorem.** An aliquot orbit that, at every sufficiently late
-> positive term, has the form `n = a p`, with `1 <= a <= 17` and `p` prime,
-> cannot be infinite and nonperiodic. Coprimality need not be assumed in this
-> statement: it follows automatically on a hypothetical escaping tail.
+Section 4 gives a two-coordinate size-change certificate through core 17.
+For the extension to 19, [§5.1](#51-reduction-of-a-hypothetical-tail-with-cores-at-most-19)
+reduces an escaping tail to two possible returns to core 18. The
+[modulo-5 proof in §6](#the-core-19-theorem), due to
+[omr-oai in issue #22](https://github.com/q5m-ai/aliquot/issues/22), rules
+out indefinite switching by testing the intermediate prime as well as the
+return prime. Coprimality need not be assumed: on a hypothetical escaping
+tail the prime eventually exceeds 31, hence exceeds the core.
 
-This is not a theorem about all starting integers. In particular it does not
-say that an orbit starting with such a factorization keeps it. The cutoff 17
-is a proved sufficient cutoff, **not** a claimed optimal one.
-
-Pursuing the first missing core, 18, gives an exact two-branch prime-guarded
-return map. An infinite execution of that map would have to satisfy the
-additional restriction
-
-```
-v_2(p+c) = v_3(p+c) + 2,
-c = 13 if p == 2 mod 3, and 17 if p == 1 mod 3,
-```
-
-at every checkpoint. A compressed form of its necessary replenishment law is
-
-```
-6^t' u' = 7^t u + epsilon,
-epsilon alternates between +1 and -1,
-t,t' >= 1, gcd(u,6) = gcd(u',6) = 1.
-```
-
-The prime guards on all intermediate numbers remain essential. I could
-neither rule out an infinite guarded execution nor construct one. This is a
-restricted obstruction/necessary condition, not demonstrated progress toward
-a complete conjecture resolution.
+A single visit to a small core need not end in termination, repetition, or
+a decrease in value. The theorem concerns an orbit that **stays** in the
+class from some point on; it does not claim the cutoff is optimal.
 
 ## 2. What was attempted first, and what was already known here
 
@@ -82,7 +64,7 @@ route was **already substantially present**:
   S-unit theorem and recalls Lenstra's arbitrary finite increasing prefixes.
   Neither result supplies a rank for changing, unbounded factorizations.
 
-The present additions relative to the inspected notes are the explicit
+The original investigation added the explicit
 17-core rank, the exact 18-core boundary calculation, and its balanced
 2–3-valuation restriction. They are elementary developments of the existing
 affine method, not claims of historical novelty. A search of the assigned
@@ -282,7 +264,7 @@ potential ranking quantity.
 
 ### 4.5 Consequences and limitations
 
-The restricted theorem in section 1 follows from section 3.2. Equivalently,
+Applying section 3.2 to this rank gives the core-17 case. Equivalently,
 if `P+(n)` denotes the largest prime factor, then every hypothetical escaping
 orbit must satisfy
 
@@ -329,8 +311,9 @@ Suppose an escaping tail has cores at most 19. Discard a finite prefix so
 that all values exceed `19*31=589`; now every cofactor prime exceeds 31 and
 each representation is unique and coprime.
 
-The new core 19 is odd and deficient. The previous parity/mod-3 argument
-still shows that the deficient phase cannot enter a core divisible by 6.
+Core 19 is odd and `s(19p)=p+20<19p`. As in §4.3, every deficient core
+strictly decreases the value and, while still in the class, cannot enter
+6, 12 or 18: odd cores stay odd and the other even cores stay nonzero modulo 3.
 The 12-core phase still has only targets 4 and 12 and cannot persist forever.
 An escaping tail therefore cannot enter either of these two phases.
 
@@ -504,7 +487,15 @@ satisfy `18p -> 18q -> 6r -> 18z` if all four are prime and
 `gcd(7v+1,6)=1`. Here `p+13=24(36v+5)` and
 `q+17=144(7v+1)`, so the first return refills `(3,1)` to `(4,2)` under this
 coprimality restriction. The tested range `0<=v<=1000` had no all-prime
-quadruple. This finite negative result supplies **no** impossibility proof.
+quadruple. Outside that range, [issue #22](https://github.com/q5m-ai/aliquot/issues/22)
+gives `v=1770`, an actual A return followed by a B return:
+
+```
+18*1529387 -> 18*1784287 -> 6*6245011 -> 18*2081671 -> 1110*39383.
+```
+
+The last core-18 cofactor is 1 modulo 5; the following term has core 1110.
+This finite switch does not imply that switching can continue indefinitely.
 
 In fact even a fixed finite prime-divisor covering obstruction to all four
 forms is unavailable: restrict to `v=6w`. Their coefficients are divisible
@@ -516,7 +507,7 @@ calculation asserts neither simultaneous primality nor indefinite
 realizability. It explains why simply adding a few modular tags is not a
 closure proof for this candidate block.
 
-## 6. Failed routes, revisions, and the exact remaining obligation
+## 6. Failed routes and the resolution through core 19
 
 ### Failed routes actually pursued
 
@@ -549,35 +540,45 @@ closure proof for this candidate block.
    impossibility proof. No prime-tuples conjecture is imported as a theorem.
    Even a valid block would leave indefinite regeneration unproved.
 
-### Smallest explicit outstanding statement for this continuation
+### The core-19 theorem
 
-A sharply narrower next obligation is:
+The missing observation is due to [omr-oai in issue #22](https://github.com/q5m-ai/aliquot/issues/22).
+Suppose an infinite nonperiodic orbit eventually has only cores at most 19.
+Its terms are distinct, so eventually they all exceed `19*31`. By §5.1 it
+must then return to core 18 infinitely often, using (A) or (B) each time.
+Write `p` and `q` for consecutive core-18 primes and `r` for the intervening
+core-6 prime in (B). All exceed 31. Since 2 and 6 are invertible modulo 5,
+the three formulas give the following residues:
 
-> There is no infinite sequence of primes `p_j>31`, all `3 mod 4`, following
-> (A) and (B), with the extra intermediate prime in every B step.
+| `p mod 5` | A: `q=(7p+13)/6` | B: `r=(7p+13)/2` | B: `q=(7p+17)/6` |
+| ---: | ---: | ---: | ---: |
+| 1 | 0 | 0 | 4 |
+| 2 | 2 | 1 | 1 |
+| 3 | 4 | 2 | 3 |
+| 4 | 1 | 3 | 0 |
 
-The work above did not merely rename that statement: it proved all the
-17-core cases and forced (11)–(15) in the unresolved subsystem. What is still
-missing is an argument that a prime-guarded sequence of balanced recharges
-cannot continue forever, or an explicit seed for which it provably does.
-The failure is not a factorization budget failure. It is the absence of any
-proved control on how the corrected outputs in (12)/(15) factor at future
-switches.
+A zero rules out the corresponding return. In particular B cannot take
+`1 -> 4`: although `q` would be nonzero modulo 5, `5 | r`. Residue 1 thus
+has no exit, and 4 can only go to 1. An infinite walk can visit neither.
+It must stay at 2 using only A, or stay at 3 using only B.
 
-A proof of this restricted statement would exclude every escaping tail whose
-cores are at most 19. It would **not** establish the full conjecture. An
-arbitrary escaping orbit could have larger and unbounded cores, repeated
-large prime factors, or multiple freely varying prime factors. No theorem in
-this attempt forces it into a bounded-core domain. Claiming that every orbit
-eventually enters `X_17`, or that all domain exits eventually return with a
-smaller rank, would be an additional very strong unproved claim, not a
-consequence of SCT. No such global coverage assertion is offered as a lemma.
+Fix the first checkpoint prime `p_0` of that walk. With `c=13` for A and
+`c=17` for B, either fixed branch satisfies `6(q+c)=7(p+c)`. After `h`
+returns, `6^h(p_h+c)=7^h(p_0+c)`. Coprimality of 6 and 7 forces `6^h`
+to divide the **fixed positive integer** `p_0+c` for every `h`, which is
+impossible. This proves the restricted theorem in §1. ∎
 
-For a disproof, an infinite prime-guarded run of (A)/(B) would suffice; merely
-solving the relaxed integer recurrence (15), or finding a long finite prime
-run, would not.
+Equivalently, on every escaping orbit `n/P+(n) >= 20` infinitely often.
+This is an exit from a class of factorizations, not necessarily a decrease
+at the exit or on a later return. Tails with cores at most 20 and the
+unrestricted conjecture remain open.
 
 ## 7. Evidence and reproducibility
+
+The scan bounds, counts, and command logs below are from the original
+core-17 investigation. The [follow-up tests](../../../tests/test_size_change_termination.py)
+check the modulo-5 edges and replay the `v=1770` switch and exit separately;
+neither a finite scan nor that example proves the theorem in §6.
 
 ### Scope declared before the searches
 
@@ -713,11 +714,8 @@ SCT certificate, not just an analogy. The continuation also produces a precise
 necessary balanced-valuation condition and an exact counterexample to the
 simplest attempted replenishment-free ranking.
 
-Those outputs are useful for auditing this restricted method. They do not
-show that the essential unbounded-factorization problem has become easier,
-that most or all orbits enter the certified domain, or that the prime-guarded
-recharge system is empty. A restricted termination certificate and a sharper
-missing condition are not by themselves evidence of a major advance toward
-a full proof or disproof.
+The follow-up in §6 excludes an infinite prime-guarded run through core 19;
+it does not exclude finite recharges such as the one in §5.4. No argument
+here controls one orbit through arbitrarily many exits and re-entries.
 
 **Final mathematical status: the Catalan–Dickson conjecture remains unresolved.**
