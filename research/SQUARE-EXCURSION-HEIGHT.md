@@ -4,7 +4,7 @@ The [prime-arrival argument](HIGH-CORE-PRIME-ARRIVALS.md) left an exception: a h
 
 **An exclusion.** An aliquot orbit which eventually satisfies, at each term, **either** $c(n)\le19$ **or** $\Omega(n)\le3$ must terminate or repeat. There is no cap on the core in the second alternative and no restriction on switching. More strongly, an escape needs infinitely many high sources $n$ with $\Omega(n)\ge4$ that either grow ($s(n)>n$) or feed directly into one of the low cores $6,12,18$.
 
-There is also a [consequence without either restriction](#what-if-the-high-sources-stop-introducing-larger-primes): if large local prime increases at high sources are bounded on an escape, an unbounded total logarithmic gain must instead come from direct high-to-high steps with comparatively small largest primes at **both** ends. We do not exclude those steps. Neither result is a resolution or a claim of historical novelty.
+There is also a [consequence without either restriction](#what-if-the-high-sources-stop-introducing-larger-primes). Suppose that, on an escaping orbit, the target prime is bounded on high-source steps where the largest prime increases. Then **the same orbit** must accumulate divergent total logarithmic gain on two eventually disjoint sets of steps: one with relatively small largest primes, the other with a large prime entering from outside the source. A [range of intermediate prime sizes](#gains-across-a-range-of-prime-sizes) is required as well. This does not rule out either kind of gain or settle the conjecture; no historical novelty is claimed.
 
 ## How much of a square can the low cores recover?
 
@@ -45,4 +45,32 @@ $$H(n)=\max\{\lambda P(n),\ n^\theta\},\qquad 0<\lambda<\min(1,20/K).$$
 
 For an excursion from $p^2$ the returning high term $z$ satisfies $z<p^2$, and $\lambda P(z)\le\lambda z/20<p^\gamma=(p^2)^\theta$. So $H(z)<H(p^2)$: the prime-square exception costs height even if it restores a larger prime. Deficient low excursions decrease both components. On a direct high-to-high edge the prime component cannot increase. Hence a strict height gain requires $m>n$ and $\lambda p<m^\theta$, and $H(m)/H(n)\le(m/n)^\theta$ on each such gain. Take $C=1/\lambda$. Telescoping along successive high terms and discarding the losses shows that the sum in alternative 2 cannot be finite: $H(n)\ge n^\theta\to\infty$. This is a restriction on **one orbit**, not a density estimate over integers.
 
-**Stopping point.** The peak bound and height remove square excursions as a source of uncompensated growth in this argument. They do not uniformly bound high-source local increases (see the [fixed-largest-prime example](HIGH-CORE-PRIME-ARRIVALS.md#why-this-is-not-yet-a-proof-of-catalandickson)), or rule out growth when a high successor has a smaller largest prime. For example $3162=6\cdot17\cdot31\to3750=2\cdot3\cdot5^4$ grows with both terms high and the largest prime dropping from 31 to 5. No bound on repeated gains of these types at a fixed seed, no divergent seed and no solution of the general core-20 problem follows. [Replays of actual edges and the modular orders](../tests/test_square_excursion_height.py) check finite arithmetic, not an infinite orbit or the proof by descent.
+### Gains across a range of prime sizes
+
+The following refinement is due to [omr-oai's comment on PR #23](https://github.com/q5m-ai/aliquot/pull/23#issuecomment-7321600846). Keep the same escaping orbit and assume the first alternative fails. Fix $D>\max(1,K)$, where $K$ is the square-excursion constant. Each row below describes **even-to-even, direct high-to-high** steps $n\to m=s(n)>n$ with $p=P(n)$, $q=P(m)$ and $q\nmid n$. In **each** row the sum of $\log(m/n)$ diverges on that orbit.
+
+| Prime size | Required range |
+| --- | --- |
+| Large-prime end | $D^{-1/\gamma}n^{1/\gamma}<q<p$ |
+| Each fixed $1<u\le 2/\gamma$, with $v=\gamma u$ | $n^{1/v}<q<p<Dm^{1/u}$ |
+
+At $u=2/\gamma$ the second row gives $\sqrt n<q<p<Dm^{\gamma/2}$, sharpening the small-prime bound above. The first row instead has $1/\gamma=\log_7 6=0.920782\ldots$. Those **two endpoints** are eventually disjoint: $m\le n\log n$ and $\gamma/2<1/\gamma$ (indeed $7^3<6^4$ gives $\gamma<4/3$). The statement for intermediate $u$ is for each fixed parameter, not that a single step satisfies all the bands. Here an entering prime need only be absent from $n$, not from every earlier term.
+
+**Proof.** Include the large-prime end by taking $u=1$. Put $v=\gamma u$, and set $\kappa=1$ for $u>1$ but $\kappa=D$ for $u=1$. Use an upper bound $U(r)=\kappa r^v$ and a lower bound $L(r)=(r/D)^u$ to define a height at high visits:
+
+$$
+J(n)=\begin{cases}
+U(p) & n\text{ odd},\\
+\min\{U(p),\max(n,L(p))\} & n\text{ even}.
+\end{cases}
+$$
+
+Eventually $q\le p$ at every high source, as above. In fact $p\to\infty$ along the high visits: visits with $p$ below any fixed bound would also bound $q$ and so give only finitely many distinct sources by Proposition K. Since also $n\to\infty$, we have $J(n)\to\infty$ there.
+
+* **Square excursion.** If $p^2\to p+1$ enters core 6, 12 or 18, the next high term $z$ is even. Every late low source $ar$ has even divisor sum $\sigma(a)(r+1)$, so parity is preserved up to and including the exit. The peak bound gives $z\le Kp^\gamma<U(p)$ eventually. For $u>1$ this uses $v>\gamma$; for $u=1$ it is precisely why we chose $\kappa=D>K$. Also $L(P(z))\le(K/(20D))^u p^v<U(p)$. Thus $J(z)<J(p^2)$ even if the largest prime has recovered.
+* **Other low excursions and parity changes.** A deficient excursion lowers both the value and the largest prime at the next high visit. For even endpoints the even height is nondecreasing in each of those inputs, so cannot gain. An odd source is already at $U(p)$, and the endpoint height is at most the cap for its largest prime. If an even high source leads to an odd high endpoint, directly or through low terms, its **first** step must change parity. Its divisor sum is then odd, so its odd part is a square. For large $p$ this gives $n\ge p^2\ge U(p)$: either $v\le2$ and $\kappa=1$, or $v=\gamma<2$ and $\kappa=D$ is fixed. This source too is at its cap. Hence a strict gain is possible only on a direct even-to-even edge.
+* **A direct gain.** If $J(m)>J(n)$, then $J(n)<J(m)\le U(q)\le U(p)$, so the minimum at the source did not cut off $\max(n,L(p))$. At the target, $L(q)\le L(p)\le J(n)<J(m)$, hence $J(m)\le m$. In particular $m>n$, $n<U(q)$, $p<Dm^{1/u}$, and $J(m)/J(n)\le m/n$. Telescoping $\log J$ between high visits and dropping the losses now forces divergent total $\log(m/n)$ on these gains. At $u=1$ the upper bound $p<Dm$ is automatic.
+
+Finally $n<q^2$ on all sufficiently late gains: if $u>1$ then $n<q^v\le q^2$, including the endpoint $v=2$; for $u=1$, $n<Dq^\gamma$ forces $q\to\infty$ and $Dq^\gamma<q^2$ eventually. If $q<p$ divided $n$, then $pq\mid n$ would contradict this inequality. If $q=p$, write $n=ap$ with $a<p$; $p\mid s(n)$ implies $p\mid\sigma(a)$ by multiplicativity. Some prime power $r^e\parallel a$ satisfies $p\mid\sigma(r^e)<2r^e\le2a<2p$. Hence $r^e>p/2$, forcing $a=r^e$ and $\sigma(a)=p$. But then $m=p(s(a)+1)\le pa=n$ since a prime power is deficient. Thus $q<p$ and $q\nmid n$ on the gains being counted. ∎
+
+**Stopping point.** The heights rule out square excursions as a source of uncompensated growth in this argument. They do not bound high-source local prime increases (see the [fixed-largest-prime example](HIGH-CORE-PRIME-ARRIVALS.md#why-this-is-not-yet-a-proof-of-catalandickson)), or forbid the gains required in their absence. For instance $1272=24\cdot53\to1968=48\cdot41$ grows with a smaller but newly entering largest prime; $3162\to3750$ grows while the largest prime drops from 31 to 5. No argument here excludes divergent gain in all the required ranges on **one fixed seed**. [Exact replays](../tests/test_square_excursion_height.py) check the example edges, parity cases and modular orders, not an infinite orbit.

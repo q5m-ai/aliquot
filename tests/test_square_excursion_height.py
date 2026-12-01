@@ -51,3 +51,35 @@ class SquareExcursionHeightTests(unittest.TestCase):
         self.assertEqual(factorize(3750)[-1][0], 5)
         self.assertLess(31**2, 3162)
         self.assertGreater(3750, 3162)
+
+    def test_height_gain_and_parity_change_at_the_band_endpoint(self):
+        # At u=2/gamma the cap is exactly p^2. Choose D larger than K and
+        # every prime in these edges, so the even lower bound is below 1.
+        def height(n):
+            p = factorize(n)[-1][0]
+            return min(n, p*p) if n % 2 == 0 else p*p
+
+        n, m = 24*53, 48*41
+        self.check_path([n, m], [24, 48])
+        self.assertEqual((height(n), height(m)), (1272, 1681))
+        self.assertLess(n, 41**2)
+        self.assertLess(41**2, m)
+        self.assertNotEqual(n % 41, 0)
+
+        # A direct even-to-odd step can grow in value, but not in J.
+        n, m = 44**2, 3**7
+        self.check_path([n, m], [176, 729])
+        self.assertGreater(m, n)
+        self.assertEqual((height(n), height(m)), (121, 9))
+
+    def test_retaining_the_largest_prime_is_not_a_strict_band_gain(self):
+        # Below p^2 the possible equality is real (a perfect number).
+        p = 127
+        n = 64*p
+        self.check_path([n, n], [64, 64])
+        self.assertLess(n, p*p)
+        # Without n<q^2, a strict size gain CAN retain the largest prime.
+        n, m = 32*7, 40*7
+        self.check_path([n, m], [32, 40])
+        self.assertLess(n, m)
+        self.assertGreater(n, 7**2)
