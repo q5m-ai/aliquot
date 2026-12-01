@@ -470,6 +470,8 @@ The supporting constraints now written in [note 07](RECOVERY.md) add:
 
 Taking [issue #22](https://github.com/q5m-ai/aliquot/issues/22) as given, [the high-core prime-arrival argument](HIGH-CORE-PRIME-ARRIVALS.md) follows the largest prime between successive terms of core at least 20. Any escape, even with unbounded cores, needs arbitrarily large successor primes newly entering at those sources. A return to the same core-18 residue can grow at every step; a seed-dependent bound on the prime arrivals is missing.
 
+[Bounding the whole excursion after a prime square](SQUARE-EXCURSION-HEIGHT.md) rules out a tail that switches arbitrarily between core at most 19 and at most three prime factors counted with multiplicity. A height on the successive high-core terms shows that without unbounded local prime increases, divergent total gain is required on direct high-to-high steps with relatively small largest primes. Neither mechanism is excluded in general.
+
 An earlier narrower target was to exclude **all** finite-core coprime-prime
 tails. J, P, Q, and the [recurrent-core argument](ALPOGE-PRIME-ARRIVALS.md) settle restricted cases; nonrecurrent switching with expansive cycles remains. Even a proof of that narrower target would leave unbounded
 cores and more general composite factorizations outside it. Supplier-circuit
