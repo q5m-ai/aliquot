@@ -99,6 +99,8 @@ In contrast, a [divisor-only height bound](276-DIVISOR-GROWTH.md) proves the cli
 
 [Testing a larger return after the 6-to-28 switch](SIX-28-HIGHER-RETURN.md) finds the same checkpoint on 276 at indices 8 and 44. A two-step prime-cofactor rule restarts once but cannot restart indefinitely; allowing different powers of 3 in 13 consecutive prime-remainder returns requires a power at least $3^{11}$. Complete paths disprove eventual renewal for the tested rule. Even on the original prime-launch family, a delayed switch is exceptional at every fixed horizon, not proved impossible at a seed-dependent time.
 
+[Recognizing the values of one orbit](AUTOMATIC-ORBIT-VALUES.md) audits omr-oai's proof that an infinite recognizable forward-closed set contains a positive upper density of values that shrink by a fixed fraction. One escaping orbit cannot, so its exact value set cannot be recognizable. This does not tell us whether the orbit of 276 escapes.
+
 None closes the remaining whole-orbit obligations. This synthesis
 consolidates the factor-transport work originally in PR #4 with the recovery
 work in PR #6. Notes 01–05 were already incorporated through PR #3; the summary
