@@ -13,10 +13,9 @@ $$P(s(n))-P(n)>P(n)^\beta.$$
 Escape means the orbit neither terminates nor repeats. The audit proves a
 necessary condition, not an exclusion of escape. Nothing is assumed about
 jumps from low sources. We audit the reduction first, then the short
-linear argument and the longer conic argument. The issue's
-[follow-up about $3/5$](https://github.com/q5m-ai/aliquot/issues/26#issuecomment-7351708516)
-concerns separation of the two primes **in one term**, not a jump to the next
-term; we do not use it.
+linear argument and the longer conic argument. A [second theorem](#4-separation-within-a-term)
+concerns separation of the two primes **in one term** of a $6rp$ run. Its
+exponent $3/5$ is not an exponent for jumps to the next term.
 
 ## 1. Reduction under a one-sided square-root bound
 
@@ -366,8 +365,82 @@ The contradiction proves the theorem **without assuming any bound on an
 individual downward jump**. The determinant estimate needs a strict power
 saving: there is no claim at $\beta=4/11$.
 
+## 4. Separation within a term
+
+**Theorem (omr-oai, [follow-up to #26](https://github.com/q5m-ai/aliquot/issues/26#issuecomment-7351708516)).**
+Consider a run $6u_i=6r_i p_i$ with distinct primes $3<r_i<p_i$. Put
+$R=\sqrt{u_0}$, the geometric mean of the **starting** primes. There is an
+absolute $c>0$ such that, for sufficiently large $R$, among $h=\lceil R^{2/5}\rceil$
+consecutive **terms** starting there, some $p_i-r_i\ge cR^{3/5}$. On an
+infinite run, $p_i-r_i\gg p_i^{3/5}$ infinitely often. No jump bound is
+needed. For example, $6\cdot19\cdot43\to6\cdot23\cdot41$ has gap 18 in
+the target even though its largest prime **fell** by 2.
+
+**Removing the drift.** Write $a_i=(p_i+r_i)/2$, $d_i=(p_i-r_i)/2$, so
+$u_i=a_i^2-d_i^2$. Let $A$ be the nearest integer to $R$ and subtract the
+expected increase of 2 per step from the midpoint. The resulting integer
+$k_i=a_i-A-2i$ and the product error $w_i=u_i-(A+2i)^2$ satisfy
+
+$$w_{i+1}-w_i=4k_i-2,\qquad d_i^2=2(A+2i)k_i+k_i^2-w_i. \tag{4}$$
+
+Indeed the $6rp$ update is $u_{i+1}=u_i+4a_i+2$. Suppose all $h$ half-gaps
+satisfy $d_i\le\epsilon R^{3/5}$, where $0<\epsilon\le1$ will be fixed.
+Put $v_i=\sqrt{u_i}\ge R$. Then $a_i-v_i=d_i^2/(a_i+v_i)$ is between 0 and
+$\epsilon^2 R^{1/5}/2$. The exact difference
+
+$$v_{i+1}-(v_i+2)=\frac{4(a_i-v_i)-2}{v_{i+1}+v_i+2}=O(R^{-4/5})$$
+
+at each source gives $v_i=R+2i+O(R^{-2/5})$ across the block. Since
+$|R-A|\le1/2$, the integer $k_i$ is greater than $-1$ and, for $R$ large
+in terms of $\epsilon$, lies in $[0,K]$, $K=\lceil2\epsilon^2 R^{1/5}\rceil$.
+Thus $|w_0|\le R+1$ and $w_i=w_0+O(hK)$ with $hK=o(R)$.
+
+**Counting labels.** For a fixed $k_i=k\ge1$, (4) puts $d_i^2$ within
+$O(hK)$ of $2Ak+k^2-w_0$. These squares are $\gg Rk$ even for $k=1$:
+$2Ak\ge(2R-1)k$ and $w_i\le R+1+o(R)$. Distinct such squares differ by
+$\gg\sqrt{Rk}$. The number $m$ of distinct labels $(k_i,d_i)$ with $k_i>0$
+is consequently bounded by
+
+$$m\ll\sum_{k=1}^{K}\left(1+\frac{hK}{\sqrt{Rk}}\right)
+\ll K+\frac{hK^{3/2}}{\sqrt R}\ll(\epsilon^2+\epsilon^3)R^{1/5}.$$
+
+The constants are absolute. A single label can recur; we count **transitions**.
+Consecutive zero $k_i$ would give two squares differing by 2 in (4),
+impossible modulo 4. Successive positive positions $i,i+\ell$ are therefore
+one or two steps apart. For their labels $(k,d),(k',d')$ the change in $w$
+is $4k-2\ell$. Subtracting the square identities gives
+
+$$d'^2-d^2=(2A+4i)(k'-k)+4\ell k'+k'^2-k^2-4k+2\ell. \tag{5}$$
+
+If $k'=k$, the right side is $4(\ell-1)k+2\ell$, positive but $O(K)=o(\sqrt R)$,
+less than the spacing of these squares. Otherwise (5) determines $i$
+uniquely from the two ordered labels and $\ell$. There are at least
+$\lfloor h/2\rfloor-1$ transitions but at most $2m^2$. Choose $\epsilon$
+small enough that the latter bound is less than $h/3$ for large $R$. This
+contradiction gives the finite theorem with $c=2\epsilon$.
+
+**Passing to an infinite run.** Start arbitrarily late ($u_i$ increases
+strictly) and take the **first** index with $p_i-r_i\ge cR^{3/5}$. Only the
+earlier half-gaps need be small to sum the drift estimate *through* this
+index. Thus $v_i=R+2i+o(1)\ll R$. If $p_i\le2r_i$, then $p_i\le\sqrt2\,v_i\ll R$;
+otherwise $p_i-r_i>p_i/2$. Both give $p_i-r_i\gg p_i^{3/5}$ there. The
+separation proof only used ordered odd positive factors and the stated
+product update; it does not assert that arbitrary such factors, or a
+repeated prime, give that update under $s$.
+
+**Consequence for the mixed orbit.** Under the escape and four-factor
+hypotheses, either some $b>0$ gives infinitely many high-source jumps
+$P(s(n))-P(n)\ge b\sqrt{P(n)}$, or a whole distinct $6r_i p_i$ tail exhibits
+the within-term separation above infinitely often. Indeed, if the first
+alternative fails, the positive parts of the high-source jumps divided by
+$\sqrt{P(n)}$ tend to zero. For each $p$ take $J(p)$ to be the largest rise
+from a late high source with $P(n)=p$, or zero if there is no rise. The
+maximum exists since $P(n)\to\infty$. For each $\delta>0$ only finitely
+many sources violate the bound $\delta\sqrt{P(n)}$, so $J(p)=o(\sqrt p)$.
+Apply §1, then the infinite-run result. Neither alternative rules out escape.
+
 **Verification boundary.** This is a written proof audit (Astra, maximum
 reasoning), not formal verification or a claim of historical novelty.
 [Exact finite tests](../tests/test_high_core_prime_jumps.py) exercise the
 arithmetic and algebra, not the asymptotic point count or an infinite orbit.
-No bound here prevents the required upward jumps on a fixed seed.
+No bound here prevents the required jumps or separations on a fixed seed.

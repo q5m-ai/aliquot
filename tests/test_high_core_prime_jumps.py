@@ -1,7 +1,7 @@
 """Finite arithmetic and algebra checks for issue #26, not asymptotic evidence."""
 
 from fractions import Fraction as F
-from math import gcd
+from math import gcd, isqrt
 import unittest
 
 from aliquot import aliquot_sum, factorize
@@ -117,12 +117,15 @@ class HighCorePrimeJumpTests(unittest.TestCase):
             self.assertEqual({pow(ratio, i, modulus) for i in range(modulus-1)},
                              set(range(1, modulus)))
 
-    def adjusted_edges(self, pairs):
+    def check_distinct_six_run(self, pairs):
         for r, p in pairs:
             self.assertLess(3, r)
             self.assertLess(r, p)
             self.assertEqual(factorize(r*p), [(r, 1), (p, 1)])
         self.check_path([6*r*p for r, p in pairs])
+
+    def adjusted_edges(self, pairs):
+        self.check_distinct_six_run(pairs)
         points = [(r-2*i, p-2*i) for i, (r, p) in enumerate(pairs)]
         edges = []
         for i, ((X, Y), (A, B)) in enumerate(zip(points, points[1:])):
@@ -162,6 +165,54 @@ class HighCorePrimeJumpTests(unittest.TestCase):
         # Non-small jumps: test preservation, NOT automatic vanishing.
         self.assertEqual(determinant(raw), 2_377_728)
         self.assertEqual(determinant(sheared), determinant(raw))
+
+    def test_midpoint_labels_can_repeat_but_transitions_determine_time(self):
+        pairs = [(19, 37), (19, 43), (23, 41), (29, 37), (17, 71)]
+        self.check_distinct_six_run(pairs)
+        r0, p0 = pairs[0]
+        A = (isqrt(4*r0*p0) + 1)//2  # nearest integer to the geometric mean
+        labels, errors = [], []
+        for i, (r, p) in enumerate(pairs):
+            base = A+2*i
+            k, d = (p+r)//2-base, (p-r)//2
+            w = r*p-base*base
+            self.assertEqual(d*d, 2*base*k+k*k-w)
+            labels.append((k, d))
+            errors.append(w)
+        self.assertEqual(labels, [(1, 9), (2, 12), (1, 9), (0, 4), (9, 27)])
+        self.assertEqual(errors, [-26, -24, -18, -16, -18])
+        for i, (w, v) in enumerate(zip(errors, errors[1:])):
+            self.assertEqual(v-w, 4*labels[i][0]-2)
+        positive = [i for i, (k, _) in enumerate(labels) if k > 0]
+        for i, j in zip(positive, positive[1:]):  # includes a skipped zero
+            ell = j-i
+            k, d = labels[i]
+            new_k, new_d = labels[j]
+            delta = new_k-k
+            self.assertEqual(errors[j]-errors[i], 4*k-2*ell)
+            offset = 2*A*delta + 4*ell*new_k + new_k**2-k*k - 4*k+2*ell
+            self.assertEqual(F(new_d**2-d*d-offset, 4*delta), i)
+
+    def test_square_spacing_limits_the_number_of_positive_labels(self):
+        # Finite conditional count, not a test of the asymptotic constant:
+        # what if all 40 terms from this pair had 0 <= k_i <= 2?
+        u0 = 10007*10037
+        h, K = 40, 2
+        self.assertLess((h-1)**5, u0)
+        self.assertLessEqual(u0, h**5)
+        A = (isqrt(4*u0) + 1)//2
+        w0 = u0-A*A
+        candidates = set()
+        for k in range(1, K+1):
+            center = 2*A*k + k*k - w0
+            # -2i <= w_i-w_0 <= (4K-2)i, and 0 <= 4ik <= 4(h-1)k.
+            lo = center - (4*K-2)*(h-1)
+            hi = center + (4*k+2)*(h-1)
+            candidates.update((k, d) for d in range(isqrt(lo-1)+1, isqrt(hi)+1))
+        self.assertEqual(candidates, {(1, 142), (1, 143), (2, 201)})
+        # The largest squared-gap change for equal k is below square spacing.
+        self.assertLess(4*K+4, min(2*d+1 for _, d in candidates))
+        self.assertEqual((2*len(candidates)**2, h//2-1), (18, 19))
 
     def test_conic_norm_map_on_and_off_curve(self):
         # X^2 + 2XY + C Y^2 + 3X - 5Y + f = 0 through (3,5).
