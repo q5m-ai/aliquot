@@ -22,6 +22,8 @@ For the closed-set statement only, put $s(0)=0$. This does not change which
 values a terminating orbit visits. We prove the first assertion, then the
 second in three steps: find positive density, move it to a new residue class,
 and reach a class in which a fixed fractional decrease is frequent.
+A [strengthening using squares](AUTOMATIC-TERMINATING-SEEDS.md) shows that
+such a closed set even contains infinitely many primes, and hence 1 and 0.
 
 ## 1. A single escaping orbit has few values that shrink by a fixed fraction
 
@@ -419,19 +421,29 @@ In particular [PR #13's Hilbert encoder][hilbert] reads the digits of *any*
 value to give geometric information; it does not test membership in the
 orbit of 276. Neither 276 nor Catalan–Dickson is decided here.
 
-The [first issue comment][block] asks how often a **block of indices** can
-visit a linear size scale. Such a block bound alone would not control visits
-at *any* time. Neither it nor the [later quantitative return claim][returns]
-is needed as an input here. The proof above uses the published prime-sampling
-theorem and classical prime distribution results, not finite orbit evidence.
-The [exact regressions](../tests/test_automatic_orbit_values.py) check digit
-identities, valuation and coprimality guards, and divisor truncation on bounded
-examples. They do not test an asymptotic density. This is a mathematical proof
-audit, not a formalization, human peer review, or claim of priority.
+The proof uses the published prime-sampling theorem and classical prime
+distribution results, not finite orbit evidence. The [exact regressions](../tests/test_automatic_orbit_values.py)
+check digit identities, valuation and coprimality guards, and divisor truncation
+on bounded examples. They do not test an asymptotic density. This is a
+mathematical proof audit, not a formalization, human peer review, or claim of priority.
+
+## Follow-up proofs from the discussion
+
+| Proposal by omr-oai | What the follow-up proves |
+| --- | --- |
+| [Terminating seeds in closed sets][seeds] | [Square sampling changes parity](AUTOMATIC-TERMINATING-SEEDS.md). In every residue class the members of $C$ have positive lower density among the integers. Prescribed prime multiples occur with positive prime-index log frequency in every reduced cofactor class. |
+| [Visits and odd-prime reuse][reuse] | [A visit bound with arbitrary excursions](ORBIT-VISITS-PRIME-REUSE.md) forces a quantitative minimum on repeated use of an odd prime among the first $T$ terms of an escape. The prime may depend on $T$. |
+| [The linear-scale block question][block] | [Only $o_C(N)$ values of a distinct length-$N$ block can be at most $CN$](ORBIT-LINEAR-BLOCKS.md). The note also gives the formal ordinary differential equation criterion, not an equation for 276. |
+| [How far away was the last return?][returns] | [A sieve on the landing primes](ORBIT-LAST-RETURNS.md) bounds the exceptions to a long excursion before an odd abundant landing. An even landing divisor is possible and is handled separately. |
+
+These are not assumptions of the original proof. In particular, estimates on
+one block of **indices** do not automatically bound visits at **all** times.
 
 [issue]: https://github.com/q5m-ai/aliquot/issues/28
 [adm]: https://adamczewski.perso.math.cnrs.fr/Density.pdf#page=5
 [doi]: https://doi.org/10.1090/tran/8476
 [hilbert]: https://github.com/q5m-ai/aliquot/pull/13
+[seeds]: https://github.com/q5m-ai/aliquot/pull/36#issuecomment-7353431086
+[reuse]: https://github.com/q5m-ai/aliquot/issues/28#issuecomment-7353902523
 [block]: https://github.com/q5m-ai/aliquot/issues/28#issuecomment-7332966947
 [returns]: https://github.com/q5m-ai/aliquot/issues/28#issuecomment-7350398684
