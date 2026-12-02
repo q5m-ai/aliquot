@@ -573,7 +573,7 @@ This is an exit from a class of factorizations, not necessarily a decrease
 at the exit or on a later return. Tails with cores at most 20 and the
 unrestricted conjecture remain open. The [core-20 return and record bounds](../../CORE-20-RETURNS.md)
 incorporate the follow-up comments on #22, including the separate 70/110
-switch test. The [odd three-prime descent](../../THREE-PRIME-ODD-DESCENT.md)
+switch test and its [obstruction to balanced itineraries](../../BALANCED-70-110.md). The [odd three-prime descent](../../THREE-PRIME-ODD-DESCENT.md)
 uses a different hypothesis and does not require a bounded core.
 
 ## 7. Evidence and reproducibility
