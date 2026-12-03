@@ -436,6 +436,12 @@ mathematical proof audit, not a formalization, human peer review, or claim of pr
 | [The linear-scale block question][block] | [Only $o_C(N)$ values of a distinct length-$N$ block can be at most $CN$](ORBIT-LINEAR-BLOCKS.md). The note also gives the formal ordinary differential equation criterion, not an equation for 276. |
 | [How far away was the last return?][returns] | [A sieve on the landing primes](ORBIT-LAST-RETURNS.md) bounds the exceptions to a long excursion before an odd abundant landing. An even landing divisor is possible and is handled separately. |
 
+A different question asks whether an orbit can **stay inside** a family without
+visiting every member. For [polynomials on powers][templates], the
+[height-interval proof](ORBIT-POLYNOMIAL-TEMPLATES.md) shows that an escaping
+orbit must visit quantitatively many values outside any fixed finite list
+$P_i(b^e)$, even with arbitrary switching and skipped exponents.
+
 These are not assumptions of the original proof. In particular, estimates on
 one block of **indices** do not automatically bound visits at **all** times.
 
@@ -447,3 +453,4 @@ one block of **indices** do not automatically bound visits at **all** times.
 [reuse]: https://github.com/q5m-ai/aliquot/issues/28#issuecomment-7353902523
 [block]: https://github.com/q5m-ai/aliquot/issues/28#issuecomment-7332966947
 [returns]: https://github.com/q5m-ai/aliquot/issues/28#issuecomment-7350398684
+[templates]: https://github.com/q5m-ai/aliquot/pull/36#issuecomment-7359674334
