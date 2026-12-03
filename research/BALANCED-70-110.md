@@ -2,7 +2,7 @@
 
 A word in A and B is **balanced** if any two contiguous subwords of equal length differ by at most one in their numbers of Bs. For instance `AABB` is unbalanced because of `AA` and `BB`. Balance concerns every length, not just frequencies of individual letters.
 
-**Theorem** ([omr-oai, issue #22][source]). There is an absolute $H$ such that **every** length-$H$ block of an infinite legal 70/110 itinerary is unbalanced. The same $H$ works for finite legal stretches **if** their runs are capped at eight As and 629 Bs. It does not depend on a starting prime, period, or frequency. We do not compute $H$ or exclude an infinite itinerary with frequent failures of balance.
+**Theorem** ([omr-oai, issue #22][source]). There is an absolute $H$ such that **every** length-$H$ block of an infinite legal 70/110 itinerary is unbalanced. The same $H$ works for finite legal stretches **if** their runs are capped at eight As and 629 Bs. It does not depend on a starting prime, period, or frequency. We do not compute $H$ or exclude an infinite itinerary with frequent failures of balance. A [separate bound on repeated blocks](REPEATED-BLOCKS-70-110.md) limits one way to build such an itinerary even when the blocks are unbalanced.
 
 Here the letters are the [two specified returns](CORE-20-RETURNS.md#a-different-itinerary-70-and-110) to $70t$:
 

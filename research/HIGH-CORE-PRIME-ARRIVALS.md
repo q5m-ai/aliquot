@@ -38,6 +38,8 @@ $$P(z)=z/c(z)\le 19p/20<p.$$
 
 Induction bounds the largest prime at *all* subsequent high terms by the larger of $B$ and the starting largest prime. All intervening low terms are bounded in value by 19 times that bound. Hence the whole tail uses only finitely many primes. This contradicts [Proposition K](GLOBAL.md#proposition-k--finitely-many-adjacent-pairs-with-fixed-prime-support): by the classical S-unit theorem only finitely many distinct sources can have both endpoints supported on a prescribed finite set of primes. This last input concerns adjacent terms, not the false assertion that smooth integers are bounded. ∎
 
+The [effective form of Proposition K](EFFECTIVE-PRIME-SUPPORT.md) also quantifies the primes **present** in arbitrary long blocks or large adjacent pairs. Those primes need not be arrivals; the location argument above serves a different purpose.
+
 ## Why this is not yet a proof of Catalan–Dickson
 
 A bound on those two kinds of successor prime **depending only on the seed** would now suffice. Not even a bound in terms of the *source's largest prime* works across seeds. Take $n=6\cdot5^e$ with $e\ge2$: the core is high, $P(n)=5$, and
