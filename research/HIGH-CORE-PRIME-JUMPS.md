@@ -15,7 +15,9 @@ necessary condition, not an exclusion of escape. Nothing is assumed about
 jumps from low sources. We audit the reduction first, then the short
 linear argument and the longer conic argument. A [second theorem](#4-separation-within-a-term)
 concerns separation of the two primes **in one term** of a $6rp$ run. Its
-exponent $3/5$ is not an exponent for jumps to the next term.
+exponent $3/5$ is not an exponent for jumps to the next term. The companion
+[growth-ratio theorem](FOUR-FACTOR-GROWTH-RATIOS.md) uses both obstructions
+to bound how sharply the relative growth of the orbit must turn upward.
 
 ## 1. Reduction under a one-sided square-root bound
 
