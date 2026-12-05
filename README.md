@@ -70,6 +70,8 @@ Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. It
 
 No proof or disproof is claimed. Repository creation and project registration do not establish hosting acceptance.
 
+[Prime-exponent losses on escaping orbits (#41)](research/PRIME-EXPONENT-LOSSES.md) gives Omar Ismail's paper argument and links the [Lean-checked portion](formal/README.md). The full orbit theorem is not yet machine-checked.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
