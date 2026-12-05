@@ -148,9 +148,7 @@ pairs whose endpoints both have prime factors at most B. A nonperiodic orbit
 cannot repeat their starting terms. Eventually every adjacent pair therefore
 contains a prime exceeding B.
 
-This does **not** assert P⁺(n_j)→infinity term by term, an effective numerical
-bound for the finite set, or a contradiction to escape. Continuously changing
-prime support is compatible with everything proved here.
+This qualitative argument does **not** assert P⁺(n_j)→infinity term by term or give a numerical cutoff. The [effective prime-support bound](EFFECTIVE-PRIME-SUPPORT.md) supplies an explicit ceiling for a prescribed set and separate lower bounds in terms of the number of distinct sources or the size of one source. It still counts primes at either endpoint, including old primes. Continuously changing support is compatible with escape.
 
 In fact, after Proposition K, bounding the primes along each orbit is
 equivalent to bounding that orbit. Calling that bound the next lemma would

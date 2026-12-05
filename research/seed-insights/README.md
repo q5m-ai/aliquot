@@ -82,9 +82,10 @@ without an obligation to find the seed useful.
 
 Each worker wrote `research/approaches/<seed-id>/REPORT.md`, with supporting
 artifacts, in its own worktree. Workers did not commit, push, edit the site, or
-open PRs. All 20 worker artifacts are now preserved byte-for-byte in this
-checkout; [`artifacts.json`](artifacts.json) records their hashes. The original
-reports were not rewritten to adopt the coordinator's assessment.
+open PRs. [`artifacts.json`](artifacts.json) records the hashes of all 20
+original worker artifacts as preserved in [commit `efbe546`](https://github.com/q5m-ai/aliquot/tree/efbe546b6595c0b08d5189dabd0fcee08f664b25).
+The [core-19 proof](../approaches/size-change-termination/REPORT.md#the-core-19-theorem)
+and its tests were added to the size-change report and suite after that snapshot.
 
 The [review](REVIEW.md) records the mathematical assessment, overlap with prior
 work, all five evidence reproductions, full-suite checks, and additional
