@@ -29,7 +29,8 @@ jobs:
           Mathlib.Algebra.MonoidAlgebra.Basic Mathlib.Algebra.MonoidAlgebra.MapDomain
           Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.Algebra.GCDMonoid.Finset
           Mathlib.Order.Interval.Finset.Nat Mathlib.Data.Nat.GCD.Basic Mathlib.Data.Rat.Lemmas
-          Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.NumberTheory.Chebyshev
+          Mathlib.LinearAlgebra.Matrix.Rank Mathlib.NumberTheory.Padics.PadicVal.Basic
+          Mathlib.Order.Partition.Finpartition Mathlib.Order.Minimal Mathlib.NumberTheory.Chebyshev
           Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
       - run: lake build
       - run: lake env lean Check.lean

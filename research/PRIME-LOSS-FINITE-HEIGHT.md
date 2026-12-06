@@ -2,7 +2,7 @@
 
 **Theorem ([#41](https://github.com/q5m-ai/aliquot/issues/41), Omar Ismail).** If a positive aliquot orbit neither terminates nor repeats, the set of primes whose exponent ever decreases is infinite.
 
-Here is a second **paper proof** of the headline. It uses no infinite-height unit-equation theorem. Its key distinction is between a multiplier and the *logarithmic height* of that multiplier: at an exit from a run of stationary outside parts we need to count multipliers far too large to enumerate. The [original proof](PRIME-EXPONENT-LOSSES.md) proves more: a positive lower density in copies after omitting even a retrospectively chosen set of primes, and an asymptotic bound relative to the prefix LCM. We indicate below which quantitative argument also works with finite heights. [Lean coverage](../formal/README.md) is separate; there is no claim here of an end-to-end machine check.
+Here is a second proof of the headline, also [verified end to end in Lean](../formal/Aliquot/Loss/DistinctPrimes.lean). It uses no infinite-height unit-equation theorem. Its key distinction is between a multiplier and the *logarithmic height* of that multiplier: at an exit from a run of stationary outside parts we need to count multipliers far too large to enumerate. The [original proof](PRIME-EXPONENT-LOSSES.md) proves more: a positive lower density in copies after omitting even a retrospectively chosen set of primes, and an asymptotic bound relative to the prefix LCM. We indicate below which quantitative argument also works with finite heights. See the [Lean theorem statements and reproduction instructions](../formal/README.md) for exact machine-checked coverage.
 
 ## A finite-height count, with a moving coefficient
 
@@ -14,7 +14,7 @@ The $u_j$ may vary from solution to solution. Partition the labels of a solution
 
 $$ (m+k+2)^C\,[1+\log(2+D)+\log\log(3+L)] \tag{1}$$
 
-for an absolute $C$. The bound is independent of the $c_j$ and of the sizes of the primes. It does **not** bound the number of possible $u_j$.
+for an absolute $C$. The bound is independent of the $c_j$ and of the sizes of the primes. It does **not** bound the number of possible $u_j$. The [Lean count for a nondegenerate block](../formal/Aliquot/Loss/UnitCount.lean) uses integer-weighted valuations, with an explicit bound; see also the [labelled block count](../formal/Aliquot/Loss/BlockCount.lean).
 
 **Proof.** It suffices to count one nondegenerate block: take products of the bounds for its blocks and allow at most $m^m$ labelled partitions. Renumber the block and replace $x_j$ by $x_j/x_1$. Now $x_1=1$ and the height bound is $2L$. If $k=0$ all $x_j=1$. Otherwise start with the finite collection of normalized vectors and choose one witness $(u_j)$ for each. At each node below, let $V$ be the rational span of the remaining rows $y=(u_jx_j)_j$, of dimension $d\le m-1$. Choose a set $B$ of $d$ coordinate functionals giving a basis of $V^*$. For $j\notin B$ write $y_j=\sum_{b\in B}\gamma_{bj}y_b$ on $V$. Join $j$ to $b$ when $\gamma_{bj}\ne0$. This bipartite graph is connected. Otherwise the projection of any row onto a single component belongs to $V$ (keep just its basis coordinates in that component). It would give a proper nonempty zero subsum against $c$. Fix a spanning tree.
 
