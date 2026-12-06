@@ -2,7 +2,7 @@
 
 **Theorem (Omar Ismail / omr-oai, [issue #41][issue]).** On an escaping aliquot orbit infinitely many **different** primes decrease in exponent. Equivalently, if all decreases come from a finite list of primes, the orbit terminates or repeats. New primes and arbitrarily large exponents are allowed. A decrease is not a disappearance: in $216=2^3 3^3\to384=2^7 3$ there are two losses at 3 even though 3 remains present.
 
-This is a **paper proof**, using an explicit published bound for unit equations. The [Lean project](../formal/README.md) checks the local two-step rigidity argument and the following weaker whole-orbit consequence: exponent losses occur at infinitely many **steps**. The count of unit-equation solutions and the passage from local records to the following asymptotic conclusions are **not** Lean-certified.
+This is a **paper proof**, using an explicit published bound for unit equations. A [second paper proof](PRIME-LOSS-FINITE-HEIGHT.md) obtains the distinct-primes conclusion without an infinite-height unit-equation theorem. The [Lean project](../formal/README.md) checks the local two-step rigidity argument and the following weaker whole-orbit consequence: exponent losses occur at infinitely many **steps**. The count of unit-equation solutions and the passage from local records to the following asymptotic conclusions are **not** Lean-certified.
 
 Let $n_{i+1}=s(n_i)=\sigma(n_i)-n_i$ from a fixed positive seed. If it neither reaches zero nor repeats, all terms are distinct positive integers and consequently tend to infinity. Write $n_{i+1}/n_i=A_i/B_i$ in lowest terms. Then $v_p(B_i)=\max(0,v_p(n_i)-v_p(n_{i+1}))$. Two estimates hold on any such orbit:
 
