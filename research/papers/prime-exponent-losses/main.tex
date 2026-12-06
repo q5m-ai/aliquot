@@ -23,7 +23,7 @@ At a step of an aliquot sequence, count one loss for each copy of a prime remove
 \end{abstract}
 
 \section{Two ways to measure loss}
-Let $n_{i+1}=\sigma(n_i)-n_i$, where $\sigma(n)$ is the sum of all positive divisors of $n$. On a positive orbit write $n_{i+1}/n_i=A_i/B_i$ in lowest terms. Then
+Let $n_{i+1}=\sigma(n_i)-n_i$, where $\sigma(n)$ is the sum of all positive divisors of $n$. Write $\ord_p(n)$ for the exponent of $p$ in $n$. On a positive orbit write $n_{i+1}/n_i=A_i/B_i$ in lowest terms. Then
 \[
  B_i=\frac{n_i}{\gcd(n_i,n_{i+1})},\qquad
  \ord_p(B_i)=\max\{0,\ord_p(n_i)-\ord_p(n_{i+1})\}.
@@ -33,7 +33,7 @@ For instance, $216=2^3 3^3\longmapsto384=2^7 3$ loses two copies of~$3$, althoug
  E_S(T)=\sum_{i<T}\sum_{p\notin S}\ord_p(B_i),\qquad
  W_T=\sum_{i<T}\log B_i,\qquad L_T=\lcm(n_0,\ldots,n_T).
 \]
-Thus $E_S$ counts copies, and $W_T$ weights a copy at $p$ by $\log p$. All logs are natural. Ismail stated the following estimates and gave their unit-equation proof in~\cite{ismail}.
+Thus $E_S$ counts copies, and $W_T$ weights a copy at $p$ by $\log p$. All logs are natural. Ismail stated the two general estimates and gave their unit-equation proof in~\cite{ismail}; the one-prime calculation below supplies the explicit constant $c_1$.
 
 \begin{theorem}\label{thm:main}
 Suppose all terms of the aliquot orbit are positive and distinct.
@@ -51,7 +51,7 @@ The cutoff can depend on $s$ and the seed, but not on the omitted primes. One ma
 \end{theorem}
 
 \begin{corollary}\label{cor:distinct}
-On a positive nonrepeating aliquot orbit, infinitely many distinct primes decrease in exponent after every cutoff. In particular, an aliquot trajectory with only finitely many losing primes must reach zero or repeat a term.
+On a positive nonrepeating aliquot orbit, for every cutoff $N$ and every finite set of primes $S$, some step $i\ge N$ loses a copy of a prime outside $S$. Thus infinitely many distinct primes lose copies on every tail. A trajectory with only finitely many losing primes must reach zero or repeat a term.
 \end{corollary}
 \begin{proof}
 If the losses on a tail belonged to a finite set $S$, apply part~1 to that tail with precisely those primes discarded. Its remaining loss count would be zero for every $T$.
@@ -140,7 +140,15 @@ A step exceeding the cutoff costs at least $\log H$ in $P_T$. It spoils at most 
 Distinct consecutive terms imply $A_iB_i\ge2$, hence $2W+M\ge T\log2$. Divide by $2W+M$ and let $T\to\infty$ for fixed $D$: the upper limit is at most $2/D$. Now let $D\to\infty$. When $W<M$ we have $2W+M<3M$; when $W\ge M$ the desired inequality already holds. This proves part~2 for every sufficiently long prefix.
 \end{proof}
 
-\paragraph{Formal verification.} The Lean development~\cite{lean} checks both parts and the corollary with only the orbit hypotheses. Its proof does not assume the Amoroso--Viada theorem: it counts bounded-height records directly and proves a height-independent bound on a single run with fixed outside factor. The declarations are \texttt{Aliquot.}\allowbreak\texttt{retrospective\_loss\_density}, \texttt{Aliquot.}\allowbreak\texttt{weighted\_loss\_ge\_lcm}, and \texttt{Aliquot.}\allowbreak\texttt{exists\_prime\_exponent\_drop\_outside}. Generative AI assisted in preparing the exposition and the Lean development.
+\paragraph{Formal verification.} The Lean development~\cite{lean} checks both parts and the corollary with only the orbit hypotheses. Its proof does not assume the Amoroso--Viada theorem: it counts bounded-height records directly and proves a height-independent bound on a single run with fixed outside factor. Generative AI assisted in preparing the exposition and the Lean development. The theorem names in the \texttt{Aliquot} namespace are:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Density for arbitrary $s$ & \texttt{retrospective\_loss\_density}\\
+One omitted prime ($T/24$) & \texttt{retrospective\_loss\_density\_one}\\
+Weighted LCM estimate & \texttt{weighted\_loss\_ge\_lcm}\\
+Distinct losing primes & \texttt{exists\_prime\_exponent\_drop\_outside}
+\end{tabular}
+\end{center}
 
 \begin{thebibliography}{9}
 \bibitem{av} F. Amoroso and E. Viada, \href{https://doi.org/10.1215/00127094-2009-056}{Small points on subvarieties of a torus}, \emph{Duke Math. J.} \textbf{150} (2009), 407--442. \href{https://iris.unito.it/retrieve/handle/2318/1944876/1212223/Duke5.pdf}{Author version}, Theorem 6.2.
