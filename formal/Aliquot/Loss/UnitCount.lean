@@ -1,7 +1,7 @@
 module
 
 public import Aliquot.Loss.ExchangeHeight
-import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-! # Finite-height count for a nondegenerate moving-coefficient unit equation
@@ -26,7 +26,7 @@ open Finset Matrix
 @[expose] public def PositivePUnit (P : Finset ℕ) (q : ℚ) : Prop :=
   ∃ e : P → ℤ, q = ∏ p : P, (p.val : ℚ) ^ e p
 
-private theorem height_mul (x y : ℚ) : naiveHeight (x * y) ≤ naiveHeight x * naiveHeight y := by
+public theorem height_mul (x y : ℚ) : naiveHeight (x * y) ≤ naiveHeight x * naiveHeight y := by
   unfold naiveHeight
   apply max_le
   · rw [Rat.mul_num]
@@ -149,13 +149,13 @@ private theorem unit_eq_of_weights {P : Finset ℕ} (hp : ∀ p : P, p.val.Prime
   (∑ j, v j) = 0 ∧ ∀ s : Finset J, s.Nonempty → s ≠ univ → ∑ j ∈ s, v j ≠ 0
 
 /-- Coordinates for a node: a column basis and the exchange coefficients on that basis. -/
-private structure Columns {I J : Type*} [Fintype J] (Y : Matrix I J ℚ) (d : ℕ) where
+public structure Columns {I J : Type*} [Fintype J] (Y : Matrix I J ℚ) (d : ℕ) where
   b : Fin d → J
   g : Matrix (Fin d) J ℚ
   ind : LinearIndependent ℚ (Y.submatrix id b).col
   fac : Y = (Y.submatrix id b) * g
 
-private theorem columns_exist {I J : Type*} [Fintype I] [Fintype J] (Y : Matrix I J ℚ) :
+public theorem columns_exist {I J : Type*} [Fintype I] [Fintype J] (Y : Matrix I J ℚ) :
     Nonempty (Columns Y Y.rank) := by
   classical
   have h := Submodule.exists_fun_fin_finrank_span_eq ℚ (Set.range Y.col)
@@ -178,13 +178,13 @@ namespace Columns
 
 variable {I J : Type*} [Fintype J] {Y : Matrix I J ℚ} {d : ℕ} (C : Columns Y d)
 
-private theorem expand (i : I) (j : J) : Y i j = ∑ k : Fin d, C.g k j * Y i (C.b k) := by
+public theorem expand (i : I) (j : J) : Y i j = ∑ k : Fin d, C.g k j * Y i (C.b k) := by
   simpa only [Matrix.mul_apply, submatrix_apply, id_eq, mul_comm] using
     congrArg (fun M : Matrix I J ℚ => M i j) C.fac
 
 /-- If restricting the rows loses no rank, there is a nonsingular minor in those
 rows on the *old* column basis. Thus we need not compare two choices of basis. -/
-private theorem minor {K : Type*} [Fintype K] (r : K → I) (hr : d ≤ (Y.submatrix r id).rank) :
+public theorem minor {K : Type*} [Fintype K] (r : K → I) (hr : d ≤ (Y.submatrix r id).rank) :
     ∃ k : Fin d → K, (Y.submatrix (r ∘ k) C.b).det ≠ 0 := by
   classical
   let A := Y.submatrix r C.b
@@ -204,7 +204,7 @@ private theorem minor {K : Type*} [Fintype K] (r : K → I) (hr : d ≤ (Y.subma
     (linearIndependent_row_iff_isUnit.mp (hM ▸ hi)))⟩
 
 /-- A union of exchange-graph components cuts out a vanishing subsum. -/
-private theorem sum_closed (c : J → ℚ) (hzero : Y *ᵥ c = 0) (i : I) (s : Finset J)
+public theorem sum_closed (c : J → ℚ) (hzero : Y *ᵥ c = 0) (i : I) (s : Finset J)
     (hc : ∀ (b : Fin d) (j : J), C.g b j ≠ 0 → (C.b b ∈ s ↔ j ∈ s)) : ∑ j ∈ s, Y i j * c j = 0 := by
   classical
   let v (j : J) := if j ∈ s then c j else 0

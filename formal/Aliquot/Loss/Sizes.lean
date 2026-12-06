@@ -88,16 +88,17 @@ theorem recordBound_fixed (s A : ℕ) : ∃ C d₀ : ℕ, ∀ d ≥ d₀,
 /-- Primes below `B` have constant cost. The product of the remaining `j`
 primes divides `u*v`, so `B^j ≤ x^(2*A)`. The slack in the cutoff gives a
 fourth-power bound, leaving room to absorb every fixed factor. -/
-private theorem cheap_exponent (S : Finset ℕ) (A b K : ℕ) (hb : 0 < b) :
-    ∃ x₀ : ℕ, ∀ {x u v : ℕ}, x₀ ≤ x → 0 < x → 0 < u → 0 < v → u ≤ x^A → v ≤ x^A →
+private theorem cheap_exponent (s A b K : ℕ) (hb : 0 < b) :
+    ∃ x₀ : ℕ, ∀ S : Finset ℕ, S.card ≤ s → ∀ {x u v : ℕ},
+      x₀ ≤ x → 0 < x → 0 < u → 0 < v → u ≤ x^A → v ≤ x^A →
       (K * b^(pairSupport S u v).card)^2 ≤ x := by
   let B := b^(8*(A+1))
-  let M := K * b^(S.card+B)
+  let M := K * b^(s+B)
   refine ⟨M^4, ?_⟩
-  intro x u v hM hx hu hv hux hvx
+  intro S hS x u v hM hx hu hv hux hvx
   let P := (u*v).primeFactors
   let J := P \ Finset.range B
-  have hcard : (pairSupport S u v).card ≤ S.card+B+J.card := by
+  have hcard : (pairSupport S u v).card ≤ s+B+J.card := by
     have heq : pairSupport S u v = S ∪ P := by
       simp only [pairSupport, P, Nat.primeFactors_mul hu.ne' hv.ne', Finset.union_assoc]
     have hP : P.card ≤ J.card+B := by simpa [J] using
@@ -120,8 +121,8 @@ private theorem cheap_exponent (S : Finset ℕ) (A b K : ℕ) (hb : 0 < b) :
       _ = x^(A+A) := (pow_add ..).symm
       _ ≤ x^(2*(A+1)) := Nat.pow_le_pow_right hx (by omega)
   have hK : K*b^(pairSupport S u v).card ≤ M*b^J.card := calc
-    _ ≤ K*b^(S.card+B+J.card) := Nat.mul_le_mul_left K (Nat.pow_le_pow_right hb hcard)
-    _ = _ := by rw [pow_add b (S.card+B) J.card]; exact (Nat.mul_assoc ..).symm
+    _ ≤ K*b^(s+B+J.card) := Nat.mul_le_mul_left K (Nat.pow_le_pow_right hb hcard)
+    _ = _ := by rw [pow_add b (s+B) J.card]; exact (Nat.mul_assoc ..).symm
   apply (Nat.pow_le_pow_iff_left (n := 2) (by decide)).mp
   calc
     ((K*b^(pairSupport S u v).card)^2)^2 ≤ ((M*b^J.card)^2)^2 :=
@@ -140,21 +141,22 @@ private theorem dyadic_square {n : ℕ} (h : 6 ≤ n) : (n+1)^2 ≤ 2^n := by
       _ = _ := (pow_succ' ..).symm
 
 /-- The pair choices and all records on their joint support fit in `3*d` bits
-for sufficiently large `d`, uniformly over the positive cheap pairs. -/
-theorem recordBound_cheap (S : Finset ℕ) (A : ℕ) : ∃ d₀, ∀ d ≥ d₀, ∀ u v : ℕ,
-    0 < u → 0 < v → u ≤ (d+2)^A → v ≤ (d+2)^A →
+for sufficiently large `d`, uniformly over `S` of size at most `s` and all
+positive cheap pairs. -/
+theorem recordBound_cheap_uniform (s A : ℕ) : ∃ d₀, ∀ d ≥ d₀, ∀ S : Finset ℕ,
+    S.card ≤ s → ∀ u v : ℕ, 0 < u → 0 < v → u ≤ (d+2)^A → v ≤ (d+2)^A →
     (((d+2)^A+1)^2) * recordBound (pairSupport S u v).card 0 d ≤ 2^(3*d) := by
   obtain ⟨K, hK⟩ := count_le_power A
-  obtain ⟨x₀, hR⟩ := cheap_exponent S A (2^9) K (by decide)
+  obtain ⟨x₀, hR⟩ := cheap_exponent s A (2^9) K (by decide)
   refine ⟨max x₀ 64, ?_⟩
-  intro d hd u v hu hv hux hvx
+  intro d hd S hS u v hu hv hux hvx
   let x := d+2
   let k := (pairSupport S u v).card
   let e := K*(2^9)^k
   let l := Nat.log 2 x+1
   have hx : 64 ≤ x := by dsimp [x]; omega
   have hx₀ : x₀ ≤ x := by dsimp [x]; omega
-  have he : e^2 ≤ x := hR hx₀ (by omega) hu hv hux hvx
+  have he : e^2 ≤ x := hR S hS hx₀ (by omega) hu hv hux hvx
   have hl : l^2 ≤ x := (dyadic_square (Nat.le_log_of_pow_le (by decide) (show 2^6 ≤ x from hx))).trans
     (Nat.pow_log_le_self 2 (by omega))
   have hle : l*e ≤ x := (Nat.pow_le_pow_iff_left (n := 2) (by decide)).mp <| calc
@@ -166,5 +168,12 @@ theorem recordBound_cheap (S : Finset ℕ) (A : ℕ) : ∃ d₀, ∀ d ≥ d₀,
     _ ≤ (2^l)^e := Nat.pow_le_pow_left (Nat.lt_pow_succ_log_self (by decide : 1 < 2) x).le _
     _ = 2^(l*e) := (pow_mul ..).symm
     _ ≤ 2^(3*d) := Nat.pow_le_pow_right (by decide) (hle.trans (by dsimp [x]; omega))
+
+/-- Specialization of `recordBound_cheap_uniform` to a fixed support. -/
+theorem recordBound_cheap (S : Finset ℕ) (A : ℕ) : ∃ d₀, ∀ d ≥ d₀, ∀ u v : ℕ,
+    0 < u → 0 < v → u ≤ (d+2)^A → v ≤ (d+2)^A →
+    (((d+2)^A+1)^2) * recordBound (pairSupport S u v).card 0 d ≤ 2^(3*d) := by
+  obtain ⟨d₀, h⟩ := recordBound_cheap_uniform S.card A
+  exact ⟨d₀, fun d hd => h d hd S le_rfl⟩
 
 end Aliquot.Loss

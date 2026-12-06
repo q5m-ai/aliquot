@@ -29,9 +29,9 @@ private theorem peak_mono_aux : Monotone peak := fun _ _ h =>
 
 /-- At every large prefix the least covering scale is `k+1`, with the
 previous peak already exceeded. Distinctness is used only to force `k → ∞`. -/
-private theorem prefix_scale {n : ℕ → ℕ} (hp : ∀ i, 0 < n i) (hinj : Function.Injective n)
+public theorem prefix_scale {n : ℕ → ℕ} (hinj : Function.Injective n)
     {k₀ T : ℕ} (hT : peak k₀ < T) : ∃ k ≥ k₀,
-    (∀ i ≤ T, n i ≤ peak (k+1)) ∧ log (peak k) ≤ log (prefixLcm n T) := by
+    (∀ i ≤ T, n i ≤ peak (k+1)) ∧ ∃ i ≤ T, peak k < n i := by
   let s := range (T+1)
   let N := s.sup n
   have hTN : T ≤ N := by
@@ -51,17 +51,14 @@ private theorem prefix_scale {n : ℕ → ℕ} (hp : ∀ i, 0 < n i) (hinj : Fun
     hT.not_ge (hTN.trans (hd.trans (peak_mono_aux h)))
   obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : Nat.find hex ≠ 0)
   have hprev : peak k < N := lt_of_not_ge (Nat.find_min hex (m := k) (by omega))
-  have hL : N ≤ prefixLcm n T := by
-    have hpos : 0 < prefixLcm n T := Nat.pos_of_ne_zero (lcm_ne_zero_iff.mpr fun i _ => (hp i).ne')
-    exact Finset.sup_le fun i hi => Nat.le_of_dvd hpos (dvd_lcm hi)
-  refine ⟨k, by omega, fun i hi => ?_, log_le_log (by dsimp [peak]; positivity) ?_⟩
-  · rw [hk] at hd
-    exact (le_sup (f := n) (mem_range_succ_iff.mpr hi)).trans hd
-  · exact_mod_cast hprev.le.trans hL
+  obtain ⟨j, hj, heq⟩ := exists_mem_eq_sup s (nonempty_range_iff.mpr (Nat.succ_ne_zero T)) n
+  refine ⟨k, by omega, fun i hi => ?_, j, mem_range_succ_iff.mp hj, hprev.trans_eq heq⟩
+  rw [hk] at hd
+  exact (le_sup (f := n) (mem_range_succ_iff.mpr hi)).trans hd
 
 /-- `OrbitHeight` gives a uniform bound on the log ratio of a single actual
 step. Here `log (bits d) ≤ 6*d`, and `1+6*d ≤ (d+2)^2`. -/
-private theorem step_log_growth {x y d : ℕ} (hx : 0 < x) (hy : 0 < y) (hs : y = step x)
+public theorem step_log_growth {x y d : ℕ} (hx : 0 < x) (hy : 0 < y) (hs : y = step x)
     (hd : 1 ≤ d) (hc : x ≤ peak d) : log y - log x ≤ 48 * log ((d : ℝ)+2) := by
   have h₂ : log 2 ≤ 1 := by linarith [log_le_sub_one_of_pos (x := 2) (by norm_num)]
   have hbits : 10 ≤ (bits d : ℝ) := by
@@ -90,7 +87,7 @@ private theorem step_log_growth {x y d : ℕ} (hx : 0 < x) (hy : 0 < y) (hs : y 
 
 /-- The seed, the unpaired step and all cheap first visits together are
 `o(log (peak k))` at scale `k+1`, for each *fixed* cutoff exponent `A`. -/
-private theorem record_error (x : ℝ) (hx : 0 ≤ x) (A : ℕ) {η : ℝ} (hη : 0 < η) :
+public theorem record_error (x : ℝ) (hx : 0 ≤ x) (A : ℕ) {η : ℝ} (hη : 0 < η) :
     ∃ k₀ : ℕ, ∀ k ≥ k₀, x + ((2 : ℝ)^(3*(k+1)) * A + 48) * log ((k : ℝ)+3) ≤ η * log (peak k) := by
   let C : ℝ := x + 24*A + 144
   have hlog : 0 < log 2 := log_pos (by norm_num)
@@ -129,7 +126,10 @@ public theorem weighted_lcm_of_local (hloc : LocalCount) {n : ℕ → ℕ}
   obtain ⟨d₀, hcount⟩ := cheapRecordCount_le hloc hpos hstep A
   obtain ⟨k₀, herr⟩ := record_error (log (n 0)) (log_natCast_nonneg _) A (show 0 < ε/2 by positivity)
   refine ⟨peak (max k₀ d₀) + 1, fun T hT => ?_⟩
-  obtain ⟨k, hk, hcover, hprev⟩ := prefix_scale hpos hinj (show peak (max k₀ d₀) < T by omega)
+  obtain ⟨k, hk, hcover, j, hj, hcross⟩ := prefix_scale hinj (show peak (max k₀ d₀) < T by omega)
+  have hlcm : 0 < prefixLcm n T := Nat.pos_of_ne_zero (lcm_ne_zero_iff.mpr fun i _ => (hpos i).ne')
+  have hprev : log (peak k) ≤ log (prefixLcm n T) := log_le_log (by dsimp [peak]; positivity)
+    (Nat.cast_le.mpr (hcross.le.trans (Nat.le_of_dvd hlcm (dvd_lcm (mem_range_succ_iff.mpr hj)))))
   let d := k+1
   let Q := (d+2)^A
   let L := log ((d : ℝ)+2)
