@@ -1,9 +1,9 @@
 module
 
 public import Aliquot.Loss.CountingData
+public import Aliquot.Loss.UnitCount
 import Aliquot.Loss.BlockCount
 import Aliquot.Loss.Expansion
-import Aliquot.Loss.UnitCount
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
@@ -18,6 +18,7 @@ these records: the signed sum on the `zx` labels cannot vanish on every block.
 namespace Aliquot.Loss
 
 open Finset Record Expansion
+open scoped Classical
 
 private theorem ratio_unit {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) {a b : ℕ}
     (ha : Supported P a) (hb : Supported P b) : PositivePUnit P ((a : ℚ) / b) := by
@@ -74,25 +75,30 @@ private theorem unitBound_mono {n m : ℕ} (hn : n ≤ m) (k D L : ℕ) :
   have h : 0 < (D+2) * (2 + Nat.log 2 (L+1)) := by positivity
   gcongr
 
-/-- The bound here is uniform over subsets and reference labels; the coefficient
-`c` is fixed, but the height-bounded factor `u` may vary over the samples. -/
+/-- A bound on the normalized vectors needed by the sample expansion. The moving
+scales are positive *integers*; in particular at `D = 0` the coefficients are fixed. -/
+@[expose] public def SampleBlockCount (P : Finset ℕ) (m D L B : ℕ) : Prop :=
+  ∀ k ≤ m, ∀ (ref : Fin k) (c : Fin k → ℚ) (t : Finset (Fin k → ℚ)),
+    (∀ x ∈ t, x ref = 1 ∧ (∀ j, PositivePUnit P (x j) ∧ naiveHeight (x j) ≤ 2^L) ∧
+      ∃ u : Fin k → ℕ, (∀ j, 0 < u j ∧ u j ≤ 2^D) ∧
+        NondegenerateZeroSum (fun j => c j * u j * x j)) → t.card ≤ B
+
 private theorem count_block {I J : Type} [Fintype I] [Fintype J]
-    (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (X u : I → J → ℚ) (c : J → ℚ) (D L : ℕ)
-    (hX : ∀ i j, X i j ≠ 0)
-    (hu : ∀ i j, u i j ≠ 0 ∧ naiveHeight (u i j) ≤ 2^D)
+    {P : Finset ℕ} {D L B : ℕ} (count : SampleBlockCount P (Fintype.card J) D L B)
+    (X : I → J → ℚ) (u : I → J → ℕ) (c : J → ℚ) (hX : ∀ i j, X i j ≠ 0)
+    (hu : ∀ i j, 0 < u i j ∧ u i j ≤ 2^D)
     (hrat : ∀ i j a, PositivePUnit P (X i j / X i a) ∧ naiveHeight (X i j / X i a) ≤ 2^L)
     (U : Finset J) (a : J) (ha : a ∈ U) :
-    (normalizedBlockVectors X (fun i j => c j * u i j) U a).card ≤ unitBound (Fintype.card J) P.card D L := by
+    (normalizedBlockVectors X (fun i j => c j * u i j) U a).card ≤ B := by
   classical
   let e := U.equivFin.symm
   let s := normalizedBlockVectors X (fun i j => c j * u i j) U a
   let relabel (v : U → ℚ) (j : Fin U.card) := v (e j)
   have inj : Function.Injective relabel := fun _ _ h => funext fun j => by
     simpa only [relabel, Equiv.apply_symm_apply] using congrFun h (e.symm j)
-  apply le_trans _ (unitBound_mono (card_le_univ U) P.card D L)
   change s.card ≤ _
   rw [← card_image_of_injective s inj]
-  apply card_normalized_unit_solutions_le P hP (e.symm ⟨a, ha⟩) (fun j => c (e j))
+  apply count U.card (card_le_univ U) (e.symm ⟨a, ha⟩) (fun j => c (e j))
   intro v hv
   obtain ⟨q, hq, rfl⟩ := mem_image.mp hv
   obtain ⟨i, hi, rfl⟩ := mem_normalizedBlockVectors.mp hq
@@ -124,9 +130,9 @@ private theorem sample_ratios {P D d} (hP : ∀ p ∈ P, Nat.Prime p) (s : Sampl
   exact ⟨ratio_unit hP (hs j) (hs a), (ratio_height_le (hs j).1 (hs a).1).trans (max_le (bound j) (bound a))⟩
 
 private theorem scale_bounds {P D d} (s : Sample P D d) (j : Label) :
-    (exitScale s.v j : ℚ) ≠ 0 ∧ naiveHeight (exitScale s.v j) ≤ 2^D := by
+    0 < exitScale s.v j ∧ exitScale s.v j ≤ 2^D := by
   obtain ⟨a, U⟩ := j
-  cases a <;> simp [exitScale, naiveHeight, s.hv.ne', s.hvH, Nat.one_le_two_pow]
+  cases a <;> simp [exitScale, s.hv, s.hvH, Nat.one_le_two_pow]
 
 /-! ## Read the multiplier from the labelled blocks -/
 
@@ -294,29 +300,50 @@ private theorem card_image_le_classes {A C F : Type*} [DecidableEq C] [Decidable
   intro q q' he
   exact Subtype.ext (((hi q).symm.trans (h _ _ (congrArg Subtype.val he))).trans (hi q'))
 
-/-- The finite labelled class bound for samples. In particular `v` costs no
-additional counting factor, and there is no support or height hypothesis on `g`. -/
-public theorem localCount : LocalCount := by
+/-- Pass any single-block count through the labelled partitions and first-record
+rigidity. No support or height hypothesis on the stripped cofactor is needed. -/
+public theorem card_firstRecords_le_of_sampleBlockCount {P : Finset ℕ} {D d B : ℕ}
+    (hP : ∀ p ∈ P, Nat.Prime p) (hB : 0 < B)
+    (count : SampleBlockCount P (4 * 2^P.card) D (4 * bits d) B) (t : Finset (Sample P D d)) :
+    let m := 4 * 2^P.card
+    (t.image fun a : Sample P D d => firstRecord a.x a.y a.v).card ≤ m^m * B^m := by
   classical
-  intro P D d hP t
   let X (i : t) (j : labels P) : ℚ := raw i.val j
-  let u (i : t) (j : labels P) : ℚ := exitScale i.val.v j
+  let u (i : t) (j : labels P) := exitScale i.val.v j
   let c (j : labels P) := coefficient P j
   let w (i : t) (j : labels P) := c j * u i j
-  let L := 4 * bits d
   let m := Fintype.card (labels P)
   have hX (i j) : 0 < X i j := Nat.cast_pos.mpr (raw_pos _ _)
-  have hu (i j) : u i j ≠ 0 ∧ naiveHeight (u i j) ≤ 2^D := scale_bounds i.val j
-  have hw (i j) : w i j ≠ 0 := mul_ne_zero (coefficient_ne_zero hP j.property) (hu i j).1
-  have hB : 0 < unitBound m P.card D L := by unfold unitBound; positivity
+  have hu (i j) : 0 < u i j ∧ u i j ≤ 2^D := scale_bounds i.val j
+  have hw (i j) : w i j ≠ 0 :=
+    mul_ne_zero (coefficient_ne_zero hP j.property) (Nat.cast_ne_zero.mpr (hu i j).1.ne')
+  have count' : SampleBlockCount P m D (4 * bits d) B := by
+    simpa only [m, Fintype.card_coe, card_labels] using count
   obtain ⟨rec, hr, hc, -⟩ := exists_block_records X w hX hw (fun i => sample_sum hP i.val) hB
-    (count_block P hP X u c D L (fun i j => (hX i j).ne') hu (fun i j a => sample_ratios hP i.val j a))
+    (count_block count' X u c (fun i j => (hX i j).ne') hu (fun i j a => sample_ratios hP i.val j a))
   calc
     _ ≤ (univ.image rec).card := by
       apply card_image_le_classes
       intro i j he
       exact determines_first hP i.val j.val (rec i) (hr i) (he ▸ hr j)
-    _ ≤ m^m * (unitBound m P.card D L)^m := hc
-    _ = _ := by simp [recordBound, m, L]
+    _ ≤ m^m * B^m := hc
+    _ = _ := by simp [m]
+
+/-- The finite-height instance of the labelled class bound. In particular `v`
+costs no additional counting factor. -/
+public theorem localCount : LocalCount := by
+  classical
+  intro P D d hP t
+  let m := 4 * 2^P.card
+  let L := 4 * bits d
+  refine card_firstRecords_le_of_sampleBlockCount (B := unitBound m P.card D L) hP
+    (by unfold unitBound; positivity) ?_ t
+  intro k hk ref c V hV
+  apply le_trans _ (unitBound_mono hk P.card D L)
+  apply card_normalized_unit_solutions_le P hP ref c
+  intro x hx
+  obtain ⟨hr, hrat, u, hu, hn⟩ := hV x hx
+  exact ⟨hr, hrat, fun j => u j, fun j => ⟨Nat.cast_ne_zero.mpr (hu j).1.ne',
+    by simp [naiveHeight, (hu j).2, Nat.one_le_two_pow]⟩, hn⟩
 
 end Aliquot.Loss

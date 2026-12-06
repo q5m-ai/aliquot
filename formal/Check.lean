@@ -17,6 +17,6 @@ run_cmd do
       ``Aliquot.exists_prime_exponent_drop_outside, ``Aliquot.infinite_losing_primes,
       ``Aliquot.terminates_or_cycles_of_finite_losing_primes, ``Aliquot.weighted_loss_ge_lcm,
       ``Aliquot.Loss.uniformRun_one, ``Aliquot.retrospective_loss_density_of_uniform_run,
-      ``Aliquot.retrospective_loss_density_one] do
+      ``Aliquot.retrospective_loss_density_one, ``Aliquot.retrospective_loss_density_of_uniform_units] do
     let extra := (← collectAxioms decl).filter (!allowed.contains ·)
     unless extra.isEmpty do throwError "{decl} uses unapproved axioms: {extra}"

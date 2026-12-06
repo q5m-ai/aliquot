@@ -1,7 +1,7 @@
 module
 
 public import Aliquot.Loss.WeightedData
-import Aliquot.Loss.Parts
+public import Aliquot.Loss.Parts
 import Aliquot.Loss.Sizes
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
@@ -46,16 +46,16 @@ private theorem equal_outside {P : Finset ℕ} {x y : ℕ} (hx : 0 < x) (hy : 0 
 
 /-- The actual outside cofactor serves in both step equations. Stripping it
 preserves the ratio, and preserves both absolute exponents at every change. -/
-private theorem sample_of_pair {P : Finset ℕ} {d x y z : ℕ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+theorem sample_of_pair {P : Finset ℕ} {d x y z : ℕ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
     (s₁ : step x = y) (s₂ : step y = z) (hxH : x ≤ peak d) (hyH : y ≤ peak d) (hzH : z ≤ peak d)
-    (h₁ : (ratioProduct x y).primeFactors ⊆ P) (h₂ : (ratioProduct y z).primeFactors ⊆ P) :
+    (e₁ : part (· ∉ P) x = part (· ∉ P) y) (e₂ : part (· ∉ P) y = part (· ∉ P) z) :
     ∃ a : Sample P 0 d, firstRecord a.x a.y a.v = firstRecord x y 1 := by
   let f := part (· ∈ P)
   let g := part (· ∉ P)
+  change g x = g y at e₁
+  change g y = g z at e₂
   have hm {w : ℕ} (hw : 0 < w) : g w * f w = w := parts_mul (· ∈ P) hw
   have le {w : ℕ} (hw : 0 < w) : f w ≤ w := Nat.le_of_dvd hw (part_dvd _ _)
-  have e₁ : g x = g y := equal_outside hx hy h₁
-  have e₂ : g y = g z := equal_outside hy hz h₂
   have hmy : g x * f y = y := e₁ ▸ hm hy
   have hmz : g x * f z = z := (e₁.trans e₂) ▸ hm hz
   refine ⟨{g := g x, x := f x, y := f y, z := f z, v := 1,
@@ -72,7 +72,9 @@ private theorem sample_of_pair {P : Finset ℕ} {d x y z : ℕ} (hx : 0 < x) (hy
   · funext p
     by_cases hp : p ∈ P
     · simp [firstRecord, changes, f, factorization_part, hp]
-    · simp [firstRecord, changes, f, factorization_part, hp, unchanged hx hy (fun h => hp (h₁ h))]
+    · have he : x.factorization p = y.factorization p := by
+        simpa only [g, factorization_part, ite_eq_left hp] using congrArg (fun n : ℕ => n.factorization p) e₁
+      simp [firstRecord, changes, f, factorization_part, hp, he]
 
 private theorem card_records_on_support {n : ℕ → ℕ} (hloc : LocalCount) (hpos : ∀ i, 0 < n i)
     (hstep : ∀ i, n (i+1) = step (n i)) {I P : Finset ℕ} {d : ℕ} (hP : ∀ p ∈ P, Nat.Prime p)
@@ -81,7 +83,8 @@ private theorem card_records_on_support {n : ℕ → ℕ} (hloc : LocalCount) (h
     (hH : ∀ i ∈ I, n i ≤ peak d ∧ n (i+1) ≤ peak d ∧ n (i+2) ≤ peak d) :
     (I.image fun i => firstRecord (n i) (n (i+1)) 1).card ≤ recordBound P.card 0 d := by
   have hex (i : I) := sample_of_pair (hpos i) (hpos (i+1)) (hpos (i+2)) (hstep i).symm (hstep (i+1)).symm
-    (hH i i.2).1 (hH i i.2).2.1 (hH i i.2).2.2 (hsupp i i.2).1 (hsupp i i.2).2
+    (hH i i.2).1 (hH i i.2).2.1 (hH i i.2).2.2
+    (equal_outside (hpos _) (hpos _) (hsupp i i.2).1) (equal_outside (hpos _) (hpos _) (hsupp i i.2).2)
   choose a ha using hex
   apply le_trans (card_le_card ?_) (hloc P 0 d hP (I.attach.image a))
   intro r hr

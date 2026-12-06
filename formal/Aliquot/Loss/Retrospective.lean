@@ -1,5 +1,6 @@
 module
 
+public import Aliquot.Loss.UniformUnits
 public import Aliquot.Loss.DensitySingle
 public import Aliquot.Loss.DensityPrefix
 public import Aliquot.Loss.DensityCheap
@@ -25,6 +26,20 @@ theorem retrospective_loss_density_of_uniform_run (s r : ℕ) (hr : 0 < r) (run 
       (T : ℝ)/(8*r) ≤ lostCopies n T S :=
   loss_density_of_bounds s r hr run hstep hpos hinj (cheapOutsideCount_le localCount hpos hstep s)
     (fun _ _ S => outsideChanges_le_losses S (fun i _ => hpos i))
+
+/-- The full retrospective estimate follows from a height-independent count of
+normalized nondegenerate rational unit solutions. This is an implication, not
+a Lean proof of the cited Diophantine theorem. The order of quantifiers makes
+the density independent of seed and the cutoff independent of the omitted set. -/
+theorem retrospective_loss_density_of_uniform_units (units : UniformUnitBound) (s : ℕ) :
+    ∃ c : ℝ, 0 < c ∧ ∀ (n : ℕ → ℕ), (∀ i, n (i+1) = step (n i)) →
+      (∀ i, 0 < n i) → Function.Injective n → ∃ T₀ : ℕ, ∀ T ≥ T₀,
+      ∀ S : Finset ℕ, S.card ≤ s → (∀ p ∈ S, Nat.Prime p) → c*T ≤ lostCopies n T S := by
+  obtain ⟨r,hr,run⟩ := uniformRun_of_uniformUnitBound units s
+  refine ⟨(8*(r : ℝ))⁻¹, by positivity, ?_⟩
+  intro n hstep hpos hinj
+  simpa only [div_eq_mul_inv, mul_comm (↑_ : ℝ) (8 * (r : ℝ))⁻¹] using
+    retrospective_loss_density_of_uniform_run s r hr run hstep hpos hinj
 
 /-- Even after inspecting the entire prefix and omitting the worst single
 prime, at least `T/24` copies are lost outside it, for every sufficiently
