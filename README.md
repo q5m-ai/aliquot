@@ -70,6 +70,8 @@ Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. It
 
 No proof or disproof is claimed. Repository creation and project registration do not establish hosting acceptance.
 
+[Prime-exponent losses on escaping orbits (#41)](research/PRIME-EXPONENT-LOSSES.md) gives Omar Ismail's paper argument for both quantitative estimates. The [finite-height proof](research/PRIME-LOSS-FINITE-HEIGHT.md) is [checked in Lean](formal/Aliquot/Loss/DistinctPrimes.lean): on any positive nonrepeating orbit infinitely many **distinct primes** lose copies. Lean also proves the [weighted LCM estimate](formal/Aliquot/Loss/WeightedLimit.lean). See [formal coverage and reproduction instructions](formal/README.md).
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).

@@ -1,0 +1,36 @@
+name: Lean proofs
+on:
+  push:
+    paths: ['formal/**', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['formal/**', '.github/workflows/lean.yml']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formal
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean via elan
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: formal
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Fetch the mathlib imports used by the proofs
+        run: >-
+          lake exe cache get Mathlib.Algebra.BigOperators.Intervals Mathlib.Algebra.Ring.GeomSum
+          Mathlib.Algebra.MonoidAlgebra.Basic Mathlib.Algebra.MonoidAlgebra.MapDomain
+          Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.Algebra.GCDMonoid.Finset
+          Mathlib.Order.Interval.Finset.Nat Mathlib.Data.Nat.GCD.Basic Mathlib.Data.Rat.Lemmas
+          Mathlib.LinearAlgebra.Matrix.Rank Mathlib.NumberTheory.Padics.PadicVal.Basic
+          Mathlib.Order.Partition.Finpartition Mathlib.Order.Minimal Mathlib.NumberTheory.Chebyshev
+          Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
+      - run: lake build
+      - run: lake env lean Check.lean
