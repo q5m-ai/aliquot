@@ -4,9 +4,9 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm}
 \usepackage[margin=1.05in]{geometry}
 \usepackage[hidelinks]{hyperref}
-% Supply only the agreed human byline before submission. No authorship is presumed.
-\newcommand{\paperauthors}{}
-\hypersetup{pdftitle={Prime-exponent losses along aliquot sequences},pdfauthor={\paperauthors},
+\newcommand{\omarname}{Omar Ismail}
+\newcommand{\erikname}{Erik Kalviainen}
+\hypersetup{pdftitle={Prime-exponent losses along aliquot sequences},pdfauthor={\omarname; \erikname},
   pdfsubject={Number theory},pdfkeywords={aliquot sequence, divisor sum, unit equation}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -14,7 +14,8 @@
 \DeclareMathOperator{\lcm}{lcm}
 \newcommand{\ord}{v}
 \title{Prime-exponent losses along aliquot sequences}
-\author{\paperauthors}
+\author{\omarname\\{\small OpenAI}\and
+        \erikname\\{\small Independent researcher}\\{\small Waterloo, Ontario, Canada}}
 \date{}
 \begin{document}
 \maketitle
@@ -140,7 +141,7 @@ A step exceeding the cutoff costs at least $\log H$ in $P_T$. It spoils at most 
 Distinct consecutive terms imply $A_iB_i\ge2$, hence $2W+M\ge T\log2$. Divide by $2W+M$ and let $T\to\infty$ for fixed $D$: the upper limit is at most $2/D$. Now let $D\to\infty$. When $W<M$ we have $2W+M<3M$; when $W\ge M$ the desired inequality already holds. This proves part~2 for every sufficiently long prefix.
 \end{proof}
 
-\paragraph{Formal verification.} The Lean development~\cite{lean} checks both parts and the corollary with only the orbit hypotheses. Its proof does not assume the Amoroso--Viada theorem: it counts bounded-height records directly and proves a height-independent bound on a single run with fixed outside factor. Generative AI assisted in preparing the exposition and the Lean development. The theorem names in the \texttt{Aliquot} namespace are:
+\paragraph{Formal verification.} The Lean development~\cite{lean} checks both parts and the corollary with only the orbit hypotheses. Its proof does not assume the Amoroso--Viada theorem: it counts bounded-height records directly and proves a height-independent bound on a single run with fixed outside factor. The theorem names in the \texttt{Aliquot} namespace are:
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
 Density for arbitrary $s$ & \texttt{retrospective\_loss\_density}\\
@@ -149,6 +150,8 @@ Weighted LCM estimate & \texttt{weighted\_loss\_ge\_lcm}\\
 Distinct losing primes & \texttt{exists\_prime\_exponent\_drop\_outside}
 \end{tabular}
 \end{center}
+
+\paragraph{Attribution and AI disclosure.} Omar Ismail, an OpenAI employee, used one of its internal models in developing the two general estimates and their original unit-equation proof~\cite{ismail}. Erik Kalviainen used GPT Astra to develop the Lean formalization and to prepare this exposition. Neither proof takes AI output as a mathematical premise.
 
 \begin{thebibliography}{9}
 \bibitem{av} F. Amoroso and E. Viada, \href{https://doi.org/10.1215/00127094-2009-056}{Small points on subvarieties of a torus}, \emph{Duke Math. J.} \textbf{150} (2009), 407--442. \href{https://iris.unito.it/retrieve/handle/2318/1944876/1212223/Duke5.pdf}{Author version}, Theorem 6.2.
