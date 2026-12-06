@@ -9,3 +9,4 @@ public import Aliquot.Loss.UnitCount
 public import Aliquot.Loss.BlockCount
 public import Aliquot.Loss.Expansion
 public import Aliquot.Loss.DistinctPrimes
+public import Aliquot.Loss.WeightedLimit

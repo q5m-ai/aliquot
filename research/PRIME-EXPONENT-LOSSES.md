@@ -11,7 +11,9 @@ Let $n_{i+1}=s(n_i)=\sigma(n_i)-n_i$ from a fixed positive seed. If it neither r
    The primes in $S$ can be chosen *after* seeing the prefix. Taking $S$ to contain every losing prime would give zero, proving the headline.
 2. For $L_T=\operatorname{lcm}(n_0,\ldots,n_T)$,
    $$\sum_{i<T}\log B_i\ \ge (1-o(1))\log L_T.$$
-   Both estimates count losses with multiplicity. Neither gives a positive density of steps at which a prime disappears; neither compares the losses to all the subsequent gains.
+   The weighted estimate is [proved in Lean](../formal/Aliquot/Loss/WeightedLimit.lean) in its equivalent “for every $\varepsilon>0$, for all sufficiently large $T$” formulation.
+
+Both estimates count losses with multiplicity. Neither gives a positive density of steps at which a prime disappears; neither compares the losses to all the subsequent gains.
 
 **A global special case checked in Lean.** If no exponent ever drops after a cutoff, every later term divides its successor. On a nonrepeating positive tail write $n_{i+1}=k_i n_i$ with integers $k_i>1$. The proper divisors of $n_i$, multiplied by $k_i$, are proper divisors of $k_i n_i$ and miss 1; hence $s(k_i n_i)>k_i s(n_i)$, so $k_{i+1}>k_i$. Yet if all prime divisors of $n_i$ are at most $M$, then $\sigma(n_i)/n_i\le\prod_{j=2}^M j/(j-1)=M$. Thus $k_i<M$, preserving the same prime bound at the next term. Start $M$ at the first value on the tail: a strictly increasing integer sequence bounded by $M$ is impossible. This rules out a loss-free tail, **not** losses confined to one or more primes.
 
