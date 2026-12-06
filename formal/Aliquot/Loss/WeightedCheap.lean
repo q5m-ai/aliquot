@@ -74,25 +74,75 @@ private theorem sample_of_pair {P : Finset ℕ} {d x y z : ℕ} (hx : 0 < x) (hy
     · simp [firstRecord, changes, f, factorization_part, hp]
     · simp [firstRecord, changes, f, factorization_part, hp, unchanged hx hy (fun h => hp (h₁ h))]
 
-private theorem card_records_on_pair {n : ℕ → ℕ} (hloc : LocalCount) (hpos : ∀ i, 0 < n i)
-    (hstep : ∀ i, n (i+1) = step (n i)) {I : Finset ℕ} {u v d : ℕ}
-    (hpair : ∀ i ∈ I, ratioProduct (n i) (n (i+1)) = u ∧ ratioProduct (n (i+1)) (n (i+2)) = v)
+private theorem card_records_on_support {n : ℕ → ℕ} (hloc : LocalCount) (hpos : ∀ i, 0 < n i)
+    (hstep : ∀ i, n (i+1) = step (n i)) {I P : Finset ℕ} {d : ℕ} (hP : ∀ p ∈ P, Nat.Prime p)
+    (hsupp : ∀ i ∈ I, (ratioProduct (n i) (n (i+1))).primeFactors ⊆ P ∧
+      (ratioProduct (n (i+1)) (n (i+2))).primeFactors ⊆ P)
     (hH : ∀ i ∈ I, n i ≤ peak d ∧ n (i+1) ≤ peak d ∧ n (i+2) ≤ peak d) :
-    (I.image fun i => firstRecord (n i) (n (i+1)) 1).card ≤ recordBound (pairSupport ∅ u v).card 0 d := by
-  let P := pairSupport ∅ u v
-  have hu : u.primeFactors ⊆ P := subset_union_right.trans subset_union_left
-  have hv : v.primeFactors ⊆ P := subset_union_right
-  have hP (p : ℕ) (hp : p ∈ P) : p.Prime := by
-    simp only [P, pairSupport, empty_union, mem_union] at hp
-    exact hp.elim Nat.prime_of_mem_primeFactors Nat.prime_of_mem_primeFactors
+    (I.image fun i => firstRecord (n i) (n (i+1)) 1).card ≤ recordBound P.card 0 d := by
   have hex (i : I) := sample_of_pair (hpos i) (hpos (i+1)) (hpos (i+2)) (hstep i).symm (hstep (i+1)).symm
-    (hH i i.2).1 (hH i i.2).2.1 (hH i i.2).2.2 ((hpair i i.2).1 ▸ hu) ((hpair i i.2).2 ▸ hv)
+    (hH i i.2).1 (hH i i.2).2.1 (hH i i.2).2.2 (hsupp i i.2).1 (hsupp i i.2).2
   choose a ha using hex
   apply le_trans (card_le_card ?_) (hloc P 0 d hP (I.attach.image a))
   intro r hr
   obtain ⟨i, hi, rfl⟩ := mem_image.mp hr
   let j : I := ⟨i, hi⟩
   exact mem_image.mpr ⟨a j, mem_image_of_mem _ (mem_attach I j), ha j⟩
+
+/-- Label each step by a positive integer `f i` containing all changed primes
+outside `S`. At starts with two small labels, sum the local record bound over
+label pairs, using the common support `pairSupport S u v` in each fiber. -/
+theorem card_firstRecords_le_of_pairSupport {n : ℕ → ℕ} (hloc : LocalCount) (hpos : ∀ i, 0 < n i)
+    (hstep : ∀ i, n (i+1) = step (n i)) {S : Finset ℕ} (hS : ∀ p ∈ S, Nat.Prime p)
+    (f : ℕ → ℕ) (hf : ∀ i, 0 < f i)
+    (hsupp : ∀ i, (num (n i) (n (i+1)) * den (n i) (n (i+1))).primeFactors ⊆ S ∪ (f i).primeFactors)
+    {J : Finset ℕ} {T N d B : ℕ} (hT : ∀ i ≤ T, n i ≤ peak d)
+    (hJ : ∀ i ∈ J, i+2 ≤ T ∧ f i ≤ N ∧ f (i+1) ≤ N)
+    (hsize : ∀ u v : ℕ, 0 < u → 0 < v → u ≤ N → v ≤ N →
+      (N+1)^2 * recordBound (pairSupport S u v).card 0 d ≤ B) :
+    (J.image fun i => firstRecord (n i) (n (i+1)) 1).card ≤ B := by
+  let M := (N+1)^2
+  let key (i : ℕ) := (f i, f (i+1))
+  let keys := J.image key
+  let recAt (i : ℕ) := firstRecord (n i) (n (i+1)) 1
+  let F (k : ℕ × ℕ) := J.filter fun i => key i = k
+  let R (k : ℕ × ℕ) := (F k).image recAt
+  have hkeys : keys.card ≤ M := by
+    let U := range (N+1) ×ˢ range (N+1)
+    have hsub : keys ⊆ U := by
+      intro k hk
+      obtain ⟨i, hi, rfl⟩ := mem_image.mp hk
+      exact mem_product.mpr ⟨mem_range_succ_iff.mpr (hJ i hi).2.1, mem_range_succ_iff.mpr (hJ i hi).2.2⟩
+    exact (card_le_card hsub).trans_eq (by simp [U, M, sq])
+  have cover : J.image recAt ⊆ keys.biUnion R := by
+    intro r hr
+    obtain ⟨i, hi, rfl⟩ := mem_image.mp hr
+    exact mem_biUnion.mpr ⟨key i, mem_image_of_mem _ hi,
+      mem_image_of_mem recAt (show i ∈ F (key i) from mem_filter.mpr ⟨hi, rfl⟩)⟩
+  have bound (k : ℕ × ℕ) (hk : k ∈ keys) : (R k).card ≤ B/M := by
+    obtain ⟨i, hi, rfl⟩ := mem_image.mp hk
+    have hrec : (R (key i)).card ≤ recordBound (pairSupport S (f i) (f (i+1))).card 0 d := by
+      apply card_records_on_support hloc hpos hstep
+      · intro p hp
+        rcases mem_union.mp hp with hp | hp
+        · exact (mem_union.mp hp).elim (hS p) Nat.prime_of_mem_primeFactors
+        · exact Nat.prime_of_mem_primeFactors hp
+      · intro j hj
+        obtain ⟨hu, hv⟩ : f j = f i ∧ f (j+1) = f (i+1) := Prod.mk.inj (mem_filter.mp hj).2
+        refine ⟨(hsupp j).trans ?_, (hsupp (j+1)).trans ?_⟩
+        · rw [hu]; exact subset_union_left
+        · rw [hv]; exact union_subset (subset_union_left.trans subset_union_left) subset_union_right
+      · intro j hj
+        have ht := (hJ j (mem_filter.mp hj).1).1
+        exact ⟨hT j (by omega), hT (j+1) (by omega), hT (j+2) ht⟩
+    have hs := hsize (f i) (f (i+1)) (hf i) (hf (i+1)) (hJ i hi).2.1 (hJ i hi).2.2
+    rw [Nat.le_div_iff_mul_le (Nat.pow_pos (Nat.succ_pos N)), Nat.mul_comm]
+    exact (Nat.mul_le_mul_left M hrec).trans hs
+  calc
+    (J.image recAt).card ≤ (keys.biUnion R).card := card_le_card cover
+    _ ≤ keys.card * (B/M) := card_biUnion_le_card_mul keys R _ bound
+    _ ≤ M * (B/M) := Nat.mul_le_mul_right _ hkeys
+    _ ≤ B := Nat.mul_div_le ..
 
 /-- At polynomial cutoff, the distinct first records of cheap two-step starts
 fit in `3*d` bits. No injectivity or monotonicity of the orbit is required. -/
@@ -102,49 +152,13 @@ theorem cheapRecordCount_le {n : ℕ → ℕ} (hloc : LocalCount) (hpos : ∀ i,
   obtain ⟨d₀, hsize⟩ := recordBound_cheap ∅ (2*A)
   refine ⟨d₀, ?_⟩
   intro d hd T hT
-  let Q := (d+2)^A
-  let N := (d+2)^(2*A)
-  let M := (N+1)^2
-  let B := 2^(3*d)
-  have hN : Q * Q = N := by simp only [N, Q, two_mul, pow_add]
-  let J := cheapEdges n T Q
-  let key (i : ℕ) := (ratioProduct (n i) (n (i+1)), ratioProduct (n (i+1)) (n (i+2)))
-  let keys := J.image key
-  let recAt (i : ℕ) := firstRecord (n i) (n (i+1)) 1
-  let F (k : ℕ × ℕ) := J.filter fun i => key i = k
-  let R (k : ℕ × ℕ) := (F k).image recAt
-  have facts {i : ℕ} (hi : i ∈ J) : i+2 ≤ T ∧ (key i).1 ≤ N ∧ (key i).2 ≤ N := by
-    obtain ⟨hi, hn₁, hd₁, hn₂, hd₂⟩ := mem_filter.mp hi
-    have ht := mem_range.mp hi
-    exact ⟨by omega, (Nat.mul_le_mul hn₁ hd₁).trans_eq hN, (Nat.mul_le_mul hn₂ hd₂).trans_eq hN⟩
-  have hkeys : keys.card ≤ M := by
-    let U := range (N+1) ×ˢ range (N+1)
-    have hsub : keys ⊆ U := by
-      intro k hk
-      obtain ⟨i, hi, rfl⟩ := mem_image.mp hk
-      exact mem_product.mpr ⟨mem_range_succ_iff.mpr (facts hi).2.1, mem_range_succ_iff.mpr (facts hi).2.2⟩
-    exact (card_le_card hsub).trans_eq (by simp [U, M, sq])
-  have cover : J.image recAt ⊆ keys.biUnion R := by
-    intro r hr
-    obtain ⟨i, hi, rfl⟩ := mem_image.mp hr
-    exact mem_biUnion.mpr ⟨key i, mem_image_of_mem _ hi,
-      mem_image_of_mem recAt (show i ∈ F (key i) from mem_filter.mpr ⟨hi, rfl⟩)⟩
-  have bound (k : ℕ × ℕ) (hk : k ∈ keys) : (R k).card ≤ B/M := by
-    obtain ⟨i, hi, rfl⟩ := mem_image.mp hk
-    have hrec : (R (key i)).card ≤ recordBound (pairSupport ∅ (key i).1 (key i).2).card 0 d := by
-      apply card_records_on_pair hloc hpos hstep
-      · intro j hj; exact Prod.ext_iff.mp (mem_filter.mp hj).2
-      · intro j hj
-        have ht := (facts (mem_filter.mp hj).1).1
-        exact ⟨hT j (by omega), hT (j+1) (by omega), hT (j+2) ht⟩
-    have hs := hsize d hd (key i).1 (key i).2 (ratioProduct_pos (hpos _) (hpos _))
-      (ratioProduct_pos (hpos _) (hpos _)) (facts hi).2.1 (facts hi).2.2
-    rw [Nat.le_div_iff_mul_le (Nat.pow_pos (Nat.succ_pos N)), Nat.mul_comm]
-    exact (Nat.mul_le_mul_left M hrec).trans hs
-  calc
-    cheapRecordCount n T Q ≤ (keys.biUnion R).card := card_le_card cover
-    _ ≤ keys.card * (B/M) := card_biUnion_le_card_mul keys R _ bound
-    _ ≤ M * (B/M) := Nat.mul_le_mul_right _ hkeys
-    _ ≤ B := Nat.mul_div_le ..
+  let f i := ratioProduct (n i) (n (i+1))
+  apply card_firstRecords_le_of_pairSupport hloc hpos hstep (S := ∅) (by simp) f
+    (fun i => ratioProduct_pos (hpos i) (hpos (i+1))) (fun _ => subset_union_right) hT _ (hsize d hd)
+  intro i hi
+  obtain ⟨hi, hn₁, hd₁, hn₂, hd₂⟩ := mem_filter.mp hi
+  have ht := mem_range.mp hi
+  have hN : (d+2)^A * (d+2)^A = (d+2)^(2*A) := by rw [two_mul, pow_add]
+  exact ⟨by omega, (Nat.mul_le_mul hn₁ hd₁).trans_eq hN, (Nat.mul_le_mul hn₂ hd₂).trans_eq hN⟩
 
 end Aliquot.Loss

@@ -8,7 +8,7 @@ Let $n_{i+1}=s(n_i)=\sigma(n_i)-n_i$ from a fixed positive seed. If it neither r
 
 1. For every fixed $s\ge0$ there is a $c_s>0$, independent of the seed, such that
    $$\liminf_{T\to\infty}\ \min_{|S|=s}\ \frac1T\sum_{i<T}\sum_{p\notin S}v_p(B_i)\ \ge c_s.$$
-   The primes in $S$ can be chosen *after* seeing the prefix. Taking $S$ to contain every losing prime would give zero, proving the headline.
+   The primes in $S$ can be chosen *after* seeing the prefix. Taking $S$ to contain every losing prime would give zero, proving the headline. The [Lean proof for at most one omitted prime](../formal/Aliquot/Loss/Retrospective.lean) gives $c_1=1/24$; the general-$s$ assertion here is a paper theorem.
 2. For $L_T=\operatorname{lcm}(n_0,\ldots,n_T)$,
    $$\sum_{i<T}\log B_i\ \ge (1-o(1))\log L_T.$$
    The weighted estimate is [proved in Lean](../formal/Aliquot/Loss/WeightedLimit.lean) in its equivalent “for every $\varepsilon>0$, for all sufficiently large $T$” formulation.
