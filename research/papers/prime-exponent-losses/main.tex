@@ -1,0 +1,164 @@
+% A self-contained pdfLaTeX source. Compile twice. No BibTeX or external figures.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\omarname}{Omar Ismail}
+\newcommand{\erikname}{Erik Kalviainen}
+\hypersetup{pdftitle={Prime-exponent losses along aliquot sequences},pdfauthor={\omarname; \erikname},
+  pdfsubject={Number theory},pdfkeywords={aliquot sequence, divisor sum, unit equation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\ord}{v}
+\title{Prime-exponent losses along aliquot sequences}
+\author{\omarname\\{\small OpenAI}\and
+        \erikname\\{\small Independent researcher}\\{\small Waterloo, Ontario, Canada}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a step of an aliquot sequence, count one loss for each copy of a prime removed from the factorization. On every positive nonrepeating orbit the average loss per step stays bounded away from zero, even after discarding the losses at any $s$ primes chosen after seeing the whole prefix. The lower bound depends only on $s$. With one prime discarded, at least $T/24$ copies are lost in every sufficiently long prefix of $T$ steps. With all primes included and a lost copy at $p$ weighted by $\log p$, the losses total at least $(1-o(1))\log L_T$, where $L_T$ is the least common multiple of the terms seen. Both estimates use the exponent changes recorded by two consecutive steps. Lean proofs using a different counting argument verify the orbit theorems.
+\end{abstract}
+
+\section{Two ways to measure loss}
+Let $n_{i+1}=\sigma(n_i)-n_i$, where $\sigma(n)$ is the sum of all positive divisors of $n$. Write $\ord_p(n)$ for the exponent of $p$ in $n$. On a positive orbit write $n_{i+1}/n_i=A_i/B_i$ in lowest terms. Then
+\[
+ B_i=\frac{n_i}{\gcd(n_i,n_{i+1})},\qquad
+ \ord_p(B_i)=\max\{0,\ord_p(n_i)-\ord_p(n_{i+1})\}.
+\]
+For instance, $216=2^3 3^3\longmapsto384=2^7 3$ loses two copies of~$3$, although $3$ does not disappear. For $T$ steps and a finite set $S$ of primes put
+\[
+ E_S(T)=\sum_{i<T}\sum_{p\notin S}\ord_p(B_i),\qquad
+ W_T=\sum_{i<T}\log B_i,\qquad L_T=\lcm(n_0,\ldots,n_T).
+\]
+Thus $E_S$ counts copies, and $W_T$ weights a copy at $p$ by $\log p$. All logs are natural. Ismail stated the two general estimates and gave their unit-equation proof in~\cite{ismail}; the one-prime calculation below supplies the explicit constant $c_1$.
+
+\begin{theorem}\label{thm:main}
+Suppose all terms of the aliquot orbit are positive and distinct.
+\begin{enumerate}
+\item For each integer $s\ge0$ there is a $c_s>0$, independent of the seed, such that for every sufficiently large $T$,
+\[
+       \min_{|S|\le s} E_S(T)\ \ge\ c_s T.
+\]
+The cutoff can depend on $s$ and the seed, but not on the omitted primes. One may take $c_1=1/24$. Requiring $|S|=s$ gives the same minimum, since enlarging $S$ cannot increase $E_S(T)$.
+\item For every $\varepsilon>0$ and all sufficiently large $T$,
+\[
+                       W_T\ \ge\ (1-\varepsilon)\log L_T.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:distinct}
+On a positive nonrepeating aliquot orbit, for every cutoff $N$ and every finite set of primes $S$, some step $i\ge N$ loses a copy of a prime outside $S$. Thus infinitely many distinct primes lose copies on every tail. A trajectory with only finitely many losing primes must reach zero or repeat a term.
+\end{corollary}
+\begin{proof}
+If the losses on a tail belonged to a finite set $S$, apply part~1 to that tail with precisely those primes discarded. Its remaining loss count would be zero for every $T$.
+\end{proof}
+
+These conclusions do not establish the existence of a positive nonrepeating orbit, or settle the Catalan--Dickson conjecture. Nor is part~2 mere bookkeeping: for an arbitrary positive sequence, summing the losses after each prime's peak gives only $W_T\ge\log L_T-\log n_T$.
+
+Pollack's fixed-support finiteness result concerns amicable pairs and cycles~\cite[\S5]{pollack}. Pollack and Pomerance~\cite[Theorem~1.2]{pp} count integers $n$ for which every prime of $n$ divides $\sigma(n)$, equivalently survives the single step to $\sigma(n)-n$. Here the estimates are along each individual orbit, with multiplicities, rather than over a population of starting integers.
+
+\section{What two consecutive steps determine}
+For a pair of positive integers $x,y$, its \emph{record} consists of the ratio $y/x$ and the list of all triples $(p,\ord_p(x),\ord_p(y))$ for which the two exponents differ. It matters that the record gives the endpoints, not just their difference: two gains of one copy might be gains of entirely different levels.
+
+\begin{lemma}\label{lem:records}
+Let $P$ be a set of $k$ primes. Among triples of consecutive terms $dx\to dy\to dz$, where $x,y,z$ are supported on $P$ and $d$ is prime to $P$, at most $F(k)$ distinct first-step records occur. One can take $F$ integer-valued and increasing with $\log F(k)\le \exp(C(k+1))$ for an absolute $C$. There is no bound on $d$, on the primes in $P$, or on any exponent.
+\end{lemma}
+\begin{proof}
+Multiplicativity gives $d(x+y)=\sigma(d)\sigma(x)$ and $d(y+z)=\sigma(d)\sigma(y)$. Eliminate the common factor:
+\begin{equation}\label{eq:two}
+                 (x+y)\sigma(y)=(y+z)\sigma(x).
+\end{equation}
+Write $X_p=p^{\ord_p(x)}$, and likewise $Y_p$ for $y$. Multiplying~\eqref{eq:two} by $\prod_{p\in P}(p-1)$ replaces $\sigma(x)$ and $\sigma(y)$ by $\prod_{p\in P}(pX_p-1)$ and $\prod_{p\in P}(pY_p-1)$. Expansion gives $m=4\cdot2^k$ labelled terms $a_j u_j$. The coefficients $a_j$ are fixed and nonzero; each $u_j$ is a positive monomial supported on $P$, for example $x\prod_{p\in Q}Y_p$ for $Q\subseteq P$. Keep the labels even if their values coincide.
+
+Partition a solution into minimal nonempty vanishing subsums. In each block choose its first label as reference and retain the ratios of the $u_j$ to that reference monomial. In a block of $h+1$ labels, divide by the negative of the reference term to get $\sum_{j=1}^h b_j t_j=1$ for these ratios. It is nondegenerate: no nonempty subsum on the left vanishes, by minimality. The coefficient vector is fixed for this block, and the vector of ratios lies in the $h$-fold product of the group generated by $P$, of rank at most $kh$. By Amoroso--Viada~\cite[Theorem~6.2]{av}, there are at most $(8h)^{4h^4(h+kh+1)}$ possibilities. There are at most $m^m$ partitions and at most $m$ blocks in each. Hence the logarithm of the total number of partition-and-ratio choices is polynomially bounded in $m$ and $k+1$, as required.
+
+It remains to show that one such choice gives only one record. Compare two triples giving the same choice. Fix $p\in P$ and let $a,b,c$ be the changes from the first triple to the second in the $p$-exponents of $x,y,z$. In each block every monomial undergoes the same change in $p$-valuation, since their ratios agree. Multiplying each monomial by $t$ to the power of its change therefore keeps the sum in each chosen block zero. Put $\lambda=pX_p$, $\mu=pY_p$, and let $J,K$ be the products of $qX_q-1$, respectively $qY_q-1$, over $q\in P\setminus\{p\}$. For all $t>0$ the tagged equation is
+\begin{equation}\label{eq:tag}
+ K(xt^a+yt^b)(\mu t^b-1)=J(yt^b+zt^c)(\lambda t^a-1).
+\end{equation}
+The two binomials have the same positive zeros because all other factors are positive. Since $\lambda,\mu>1$, either $a=b=0$ (then~\eqref{eq:tag} forces $c=0$) or $a,b$ have the same strict sign. Invert $t$ if necessary to make both positive. The lowest and highest powers in~\eqref{eq:tag} give
+\[
+       \min(a,b)=\min(b,c),\qquad \max(a,b)+b=\max(b,c)+a.
+\]
+If $a<b$, the first gives $c=a$ and the second fails. Hence $a\ge b$, and the equalities give $c=b$. If $a>b$, the extreme coefficients yield $Ky=J(y+z)$ and $Kx\mu=J(y+z)\lambda$. Division gives $x/X_p=y/Y_p$, so $x,y$ agree away from $p$ and $J=K$, contradicting $z>0$. Thus $a=b=c$; when this shift is nonzero the common positive root gives $X_p=Y_p$. The ratio $y/x$ is therefore fixed, and at every prime changing on the first step the shift is zero. This fixes both absolute endpoints. Restoring $d$ does not change the record.
+\end{proof}
+
+\section{Many changes, few inexpensive records}
+A step \emph{changes outside $S$} if some exponent at a prime outside $S$ changes, in either direction. We need a lower bound on such steps and an upper bound on how many different records inexpensive steps can have.
+
+\begin{lemma}\label{lem:run}
+On a positive nonrepeating orbit and for $|S|\le s$, every block of $r_s=1+(2F(s)+1)^s$ steps contains a change outside $S$. For $s=1$ one may use $r_1=3$.
+\end{lemma}
+\begin{proof}
+Suppose $r$ consecutive steps leave every outside exponent unchanged. The full factor outside $S$ is constant. The first $r-1$ steps start consecutive pairs covered by Lemma~\ref{lem:records} with $P=S$. At each $p\in S$ the exponents in the first $r$ terms are either constant or endpoints from those records. There are at most $2F(s)+1$ values per prime, hence at most $(2F(s)+1)^s$ distinct terms; the $r$ terms are distinct.
+
+For $S=\{p\}$, write a step in such a block as $dp^e\to dp^f$, $p\nmid d$. Since $e\ne f$ and $\sigma(p^e)\equiv1\pmod p$, taking $p$-valuations in $d(p^e+p^f)=\sigma(d)\sigma(p^e)$ gives $\min(e,f)=\ord_p(\sigma(d))$. Every edge in the block thus visits the same term. The first and third edges cannot do so without repetition. The empty omitted set needs no exception.
+\end{proof}
+
+Fix $D>0$ and write $H=(\log T)^D$ for $T$ large. Call a start $i$, $0\le i<T-1$, \emph{inexpensive} if each of $A_i,B_i,A_{i+1},B_{i+1}$ is at most $H$ after deleting all its prime powers at $S$.
+
+\begin{lemma}\label{lem:cheap}
+For fixed $D,s$, the number of distinct first-step records at inexpensive starts is $T^{o(1)}$, uniformly in $S$ with $|S|\le s$.
+\end{lemma}
+\begin{proof}
+Fix the four integers left after deletion, in at most $H^4$ ways. Adjoin their prime factors to $S$ to form $P$. Outside $P$ both steps leave every exponent unchanged, so Lemma~\ref{lem:records} applies after removing the common outside factor. If $j$ primes were added, their product divides the product of the four integers, so $j!\le H^4$. Consequently $j=O_D(\log\log T/\log\log\log T)$. With $k=|P|\le s+j$, we have $\log F(k)\le \exp(C(k+1))=(\log T)^{o(1)}$. Multiplication by $H^4$ still gives $T^{o(1)}$ possible records. None of these bounds depends on the values of the omitted primes.
+\end{proof}
+
+We also need a bound on one-step growth. Gronwall's estimate~\cite{gronwall} gives $\sigma(n)/n\ll\log\log(3n)$. First $n_{i+1}\le n_i^2$ yields $\log\log(3n_i)=O_{n_0}(i+1)$, hence $n_{i+1}/n_i\ll_{n_0} i+1$. Multiplying up to $i<T$ gives $\log n_i=O_{n_0}(T\log(2T))$ for $i\le T$. Applying Gronwall again, choose $C_{n_0}$ such that, with $g_T=\log(C_{n_0}\log(2T))$,
+\begin{equation}\label{eq:growth}
+   \log(A_i/B_i)\le g_T\quad(i<T),\qquad \log n_T\le\log n_0+Tg_T.
+\end{equation}
+
+\section{Count levels, then weight them}
+A prime with exponent $e$ occupies levels $(p,1),\ldots,(p,e)$. A level can be added again only after it has been removed. This simple observation lets the same record bound do two different jobs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part~1]
+Fix a prefix and $S$; write $E=E_S(T)$. Mark a step if it removes any outside level, or adds an outside level that is removed later in the prefix. There are at most $2E$ marked steps: charge each temporary addition to the next removal of that level; distinct additions have distinct charges. On unmarked steps all added outside levels survive to time $T$. They are distinct, so the product of the outside parts of $A_i$ on these steps divides $n_T$. At most $\log n_T/\log H$ of them exceed $H$; the outside denominators are all~$1$.
+
+At least $\lfloor T/r_s\rfloor$ steps change outside $S$, by Lemma~\ref{lem:run}. Discard the last step and any pair start touching a marked or oversized step. Each discarded step can spoil at most two starts. Any remaining first step that changes outside $S$ adds a surviving level. Two such starts with the same record would both add the same surviving level, which is impossible. Lemma~\ref{lem:cheap} gives, uniformly in $S$,
+\[
+ \lfloor T/r_s\rfloor\le 1+4E+2\frac{\log n_T}{\log H}+T^{o(1)}.
+\]
+Take $D=8r_s$. By~\eqref{eq:growth} the third term is at most $(2/D+o(1))T$. Thus for all sufficiently large $T$, $E\ge T/(8r_s)$. This yields $T/24$ for one omitted prime.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part~2]
+Write $M=\log L_T$ and $W=W_T$. Give a level $(p,j)$ weight $\log p$. Its \emph{first visit} means its first occurrence in the prefix, including time zero. Counting each level just once gives exactly $M$; the initial levels contribute $\log n_0$.
+
+Use $S=\varnothing$. Across \emph{all} occurrences of one inexpensive record, the total weight of first visits is at most $\log H$: its possible added levels are fixed by the record and have total weight $\log A_i\le\log H$. Thus these starts contribute $T^{o(1)}\log H$ in total. For the other starts, observe that
+\[
+ P_T:=\sum_{i<T}\log(A_iB_i)=2W+\log(n_T/n_0)\le 2W+M.
+\]
+A step exceeding the cutoff costs at least $\log H$ in $P_T$. It spoils at most two starts. Including the last, unpaired step leaves at most $1+2P_T/\log H$ starts to account for. On each, first visits weigh at most $\log A_i\le\log B_i+g_T$. Summing the $\log B_i$ charges at most $W$, so
+\[
+ M-W\le \log n_0+T^{o(1)}\log H+\left(1+\frac{2(2W+M)}{\log H}\right)g_T .
+\]
+Distinct consecutive terms imply $A_iB_i\ge2$, hence $2W+M\ge T\log2$. Divide by $2W+M$ and let $T\to\infty$ for fixed $D$: the upper limit is at most $2/D$. Now let $D\to\infty$. When $W<M$ we have $2W+M<3M$; when $W\ge M$ the desired inequality already holds. This proves part~2 for every sufficiently long prefix.
+\end{proof}
+
+\paragraph{Formal verification.} The Lean development~\cite{lean} checks both parts and the corollary with only the orbit hypotheses. Its proof does not assume the Amoroso--Viada theorem: it counts bounded-height records directly and proves a height-independent bound on a single run with fixed outside factor. The theorem names in the \texttt{Aliquot} namespace are:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Density for arbitrary $s$ & \texttt{retrospective\_loss\_density}\\
+One omitted prime ($T/24$) & \texttt{retrospective\_loss\_density\_one}\\
+Weighted LCM estimate & \texttt{weighted\_loss\_ge\_lcm}\\
+Distinct losing primes & \texttt{exists\_prime\_exponent\_drop\_outside}
+\end{tabular}
+\end{center}
+
+\paragraph{Attribution and AI disclosure.} Omar Ismail, an OpenAI employee, used one of its internal models in developing the two general estimates and their original unit-equation proof~\cite{ismail}. Erik Kalviainen used GPT Astra to develop the Lean formalization and to prepare this exposition. Neither proof takes AI output as a mathematical premise.
+
+\begin{thebibliography}{9}
+\bibitem{av} F. Amoroso and E. Viada, \href{https://doi.org/10.1215/00127094-2009-056}{Small points on subvarieties of a torus}, \emph{Duke Math. J.} \textbf{150} (2009), 407--442. \href{https://iris.unito.it/retrieve/handle/2318/1944876/1212223/Duke5.pdf}{Author version}, Theorem 6.2.
+\bibitem{gronwall} T. H. Gronwall, \href{https://doi.org/10.1090/S0002-9947-1913-1500940-6}{Some asymptotic expressions in the theory of numbers}, \emph{Trans. Amer. Math. Soc.} \textbf{14} (1913), 113--122.
+\bibitem{ismail} O. Ismail (\texttt{omr-oai}), \href{https://github.com/q5m-ai/aliquot/issues/41}{An escaping aliquot orbit must lose powers of infinitely many different primes}, \texttt{q5m-ai/aliquot}, issue 41 (2026). The two estimates and the original proof.
+\bibitem{pollack} P. Pollack, \href{https://doi.org/10.4169/amer.math.monthly.119.08.670}{Finiteness theorems for perfect numbers and their kin}, \emph{Amer. Math. Monthly} \textbf{119} (2012), 670--681; \href{https://www.pollack-math.net/dickson-errata.pdf}{correction}, \textbf{120} (2013), 482--483.
+\bibitem{pp} P. Pollack and C. Pomerance, \href{https://doi.org/10.1515/integers-2012-0044}{Prime-perfect numbers}, \emph{Integers} \textbf{12} (2012), no.~6.
+\bibitem{lean} \texttt{q5m-ai/aliquot}, \href{https://github.com/q5m-ai/aliquot/tree/c768cd687230d8ae0c9f2b628d485d2c1498f9ac/formal}{Lean proofs for aliquot sequences}, revision \texttt{c768cd6}, Lean 4.36.0. In \texttt{formal/}, run \texttt{lake build} and \texttt{lake env lean Check.lean}.
+\end{thebibliography}
+\end{document}
