@@ -72,6 +72,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Prime-exponent losses on escaping orbits (#41)](research/PRIME-EXPONENT-LOSSES.md) gives Omar Ismail's paper argument for both quantitative estimates. The [finite-height proof](research/PRIME-LOSS-FINITE-HEIGHT.md) is [checked in Lean](formal/Aliquot/Loss/DistinctPrimes.lean): on any positive nonrepeating orbit infinitely many **distinct primes** lose copies. Lean also proves the [weighted LCM estimate](formal/Aliquot/Loss/WeightedLimit.lean) and the [positive density of lost copies](research/RETROSPECTIVE-PRIME-LOSS.md) even after omitting any fixed number of primes chosen **after** seeing the prefix. See [formal coverage and reproduction instructions](formal/README.md).
 
+[Can an aliquot sequence escape by swapping one snowflake fold at a time?](research/SNOWFLAKE-FOLDS.md) No: if a nonrepeating positive orbit eventually kept the same number of prime folds, it would have to replace at least two at once infinitely often. For six times two distinct primes greater than 3, that means both cofactor primes would have to change together infinitely often. Such steps can grow; this does not settle the conjecture.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
