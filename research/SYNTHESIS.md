@@ -105,6 +105,8 @@ In contrast, a [divisor-only height bound](276-DIVISOR-GROWTH.md) proves the cli
 
 [Polynomial templates on powers](ORBIT-POLYNOMIAL-TEMPLATES.md) need not recognize the orbit at all. Even as a **superset**, a fixed finite list $P_i(b^e)$ cannot contain an escaping tail: below every sufficiently large $X$, at least a constant times $\log X/(1+\log\log\log X)$ distinct visited values must lie outside the list. This permits arbitrary template switches and does not exclude infinitely many returns.
 
+[Applying the truncated Vojta inequality](VOJTA-ALIQUOT.md), conditional on the December 11 manuscript's Theorem A, forces nearly full radical in the successor of a term dominated by boundedly many powers of small primes. On each sufficiently high crossing, an escaping orbit must either draw a specified weight from sources with at least three distinct primes, or retain gains through many long declines at terms of the form $2^A q$ with $q$ prime. Neither alternative has been excluded.
+
 None closes the remaining whole-orbit obligations. This synthesis
 consolidates the factor-transport work originally in PR #4 with the recovery
 work in PR #6. Notes 01–05 were already incorporated through PR #3; the summary

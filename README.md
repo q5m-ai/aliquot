@@ -72,6 +72,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Prime-exponent losses on escaping orbits (#41)](research/PRIME-EXPONENT-LOSSES.md) gives Omar Ismail's paper argument for both quantitative estimates. The [finite-height proof](research/PRIME-LOSS-FINITE-HEIGHT.md) is [checked in Lean](formal/Aliquot/Loss/DistinctPrimes.lean): on any positive nonrepeating orbit infinitely many **distinct primes** lose copies. Lean also proves the [weighted LCM estimate](formal/Aliquot/Loss/WeightedLimit.lean) and the [positive density of lost copies](research/RETROSPECTIVE-PRIME-LOSS.md) even after omitting any fixed number of primes chosen **after** seeing the prefix. See [formal coverage and reproduction instructions](formal/README.md).
 
+[Trying the truncated Vojta inequality on one orbit](research/VOJTA-ALIQUOT.md) **assumes** Theorem A of the December 11 arithmetic geometry manuscript. Under that hypothesis, a term whose size comes almost entirely from a few high prime powers has a successor whose size comes almost entirely from primes of exponent one. This bounds the speed of a hypothetical escape with at most two distinct primes per term, but does not bound its height.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
