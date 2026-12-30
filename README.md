@@ -74,6 +74,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Trying the truncated Vojta inequality on one orbit](research/VOJTA-ALIQUOT.md) **assumes** Theorem A of the December 11 arithmetic geometry manuscript. Under that hypothesis, a term whose size comes almost entirely from a few high prime powers has a successor whose size comes almost entirely from primes of exponent one. This bounds the speed of a hypothetical escape with at most two distinct primes per term, but does not bound its height.
 
+[Can a Hecke trace control the next aliquot index?](research/LANGLANDS-ALIQUOT.md) A cuspidal trace gives the exact growth of one step. But no finite linear combination of multiplicative coefficients at the seed can decide by its sign whether the orbit drops below the seed by step two, or by any other fixed horizon greater than one. This obstruction is unconditional; the test of joint Langlands equidistribution is separate.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).

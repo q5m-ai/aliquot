@@ -107,6 +107,8 @@ In contrast, a [divisor-only height bound](276-DIVISOR-GROWTH.md) proves the cli
 
 [Applying the truncated Vojta inequality](VOJTA-ALIQUOT.md), conditional on the December 11 manuscript's Theorem A, forces nearly full radical in the successor of a term dominated by boundedly many powers of small primes. On each sufficiently high crossing, an escaping orbit must either draw a specified weight from sources with at least three distinct primes, or retain gains through many long declines at terms of the form $2^A q$ with $q$ prime. Neither alternative has been excluded.
 
+[Using Langlands and cuspidal Hecke traces](LANGLANDS-ALIQUOT.md) gives the step ratio exactly as a second moment minus one. A common trace over many steps overestimates growth exponentially even on the fixed point 6. For any fixed horizon of at least two steps, simultaneous choices of prime factors give every pattern of growth versus descent across arbitrarily many seeds. This rules out deciding descent by the sign of a finite sum of multiplicative coefficients at the original index, not a seed-dependent descent proof.
+
 None closes the remaining whole-orbit obligations. This synthesis
 consolidates the factor-transport work originally in PR #4 with the recovery
 work in PR #6. Notes 01–05 were already incorporated through PR #3; the summary
