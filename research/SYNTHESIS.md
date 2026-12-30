@@ -115,6 +115,8 @@ In contrast, a [divisor-only height bound](276-DIVISOR-GROWTH.md) proves the cli
 
 [Trying to select the forced prime partners](SUPPLIER-PRIME-APPROXIMATION.md) finds that the direct block $abc$ comparison is automatic for distinct supplying primes. Conditional on ERH, a single sequence of prime pairs can even predict each step with summable relative errors, match every fixed modulus eventually, and supply each next designated prime exactly once. Yet the second iterate exceeds the prediction by an unbounded factor: the untested part of the actual successor can be highly abundant. The sequence does not follow the aliquot recurrence.
 
+[Trying to force exact equality](EXACT-SUPPLIER-EQUALITY.md) gives three unconditional exclusions. Matching the all-time local unit solutions conflicts with the prime selection sieve even without the deliberate obstructions. Recycling factors at a fixed delay is impossible. Even without recycling, neither factor can follow a finite set of multiples of $(4/3)^{i/2}$ to bounded additive error forever. The last two proofs use only the symmetric integer equation and oddness. Irregularly changing factors remain open.
+
 None closes the remaining whole-orbit obligations. This synthesis
 consolidates the factor-transport work originally in PR #4 with the recovery
 work in PR #6. Notes 01–05 were already incorporated through PR #3; the summary

@@ -1,6 +1,7 @@
-"""Finite checks for the record accounting and the three actual 12-sources."""
+"""Finite checks for record accounting, prime suppliers, and exact renewal."""
 
 from fractions import Fraction
+from itertools import product
 from math import gcd, lcm, prod
 import unittest
 
@@ -102,6 +103,50 @@ class TwelveSupplierRenewalTests(unittest.TestCase):
         for source, output in ((n, actual), (actual, 137765820), (predicted, 102567660)):
             self.assertEqual(aliquot_sum(source), output)
             self.assertEqual(_divisor_pair_sum(source), output)
+
+    def test_local_unit_mismatch_at_the_actual_partner_prime(self):
+        # Compare the actual start with another integral lift on the same block.
+        prime = PARTNERS[0]
+        actual = formal_forms(201191, SUPPLIERS)
+        shifted = formal_forms(201191 + 53845065, SUPPLIERS)
+        self.assertEqual(tuple(x % prime for x in actual), (0, 9, 17, 15))
+        self.assertEqual(tuple(x % prime for x in shifted), (12, 18, 15, 16))
+        for i, r in enumerate(SUPPLIERS):
+            a = (4*r + 7)//3
+            denominator = SUPPLIERS[i+1] if i+1 < len(SUPPLIERS) else 1
+            self.assertEqual(a*(shifted[i] - actual[i]),
+                             denominator*(shifted[i+1] - actual[i+1]))
+            self.assertEqual(gcd(shifted[i+1] - actual[i+1], prime), 1)
+        # A different supplier 383 would gain one digit, not full agreement.
+        a = (4*383 + 7)//3
+        self.assertEqual(a, 27*prime)
+        self.assertEqual(gcd(a*(shifted[0] - actual[0]), prime**2), prime)
+
+    def test_one_delay_label_can_repeat_and_contract_differences(self):
+        triples = ((19, 5, 37), (1531, 383, 2053))
+        for first, shared, last in triples:
+            self.assertEqual((first % 9, shared % 27, last % 9), (1, 5, 1))
+            for p in (first, shared, last):
+                self.assertEqual(factorize(p), [(p, 1)])
+            self.assertEqual(3*last - 4*first, 35)
+            n, successor = 12*first*shared, 12*shared*last
+            self.assertEqual(aliquot_sum(n), successor)
+            self.assertEqual(_divisor_pair_sum(n), successor)
+            self.assertEqual(Fraction(3*shared*last - 7*(shared+1), 4*shared+7), first)
+        d0, d1, d2 = (b-a for a, b in zip(*triples))
+        self.assertEqual(3*d2, 4*d0)
+        self.assertEqual((d0 & -d0, d1 & -d1, d2 & -d2), (8, 2, 32))
+
+    def test_equal_valuation_transfer_cannot_repeat_modulo_four(self):
+        # After division by 2^a, the linear left side has an extra factor 2.
+        directions = set()
+        for a, b, c, d, x, y, X, Y in product((1, 3), repeat=8):
+            if (3*X*Y - x*y) % 4:
+                continue
+            if (6*(a*X+b*Y) - (4*c+7)*x - (4*d+7)*y) % 4:
+                continue
+            directions.add((x*y % 4, X*Y % 4))
+        self.assertEqual(directions, {(3, 1)})
 
     def test_recent_suppliers_predict_the_residue_not_yet_the_integer(self):
         # Equation (3) omits the first supplier here. No prime assumption on

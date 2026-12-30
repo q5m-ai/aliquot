@@ -145,6 +145,8 @@ With the local matching above, the defect $F_i(U_i)-U_{i+1}$ belongs to $r_{i+1}
 
 The missing argument has to find that exact match for **one** schedule or exclude it for **all** schedules. Neither strong prime distribution in the specified progressions nor the direct radical comparison decides it. Even excluding this whole family would not exclude other ways of regenerating old record gains.
 
+[A direct attempt to force equality](EXACT-SUPPLIER-EQUALITY.md) finds another incompatibility even after removing the two deliberate obstructions: matching all-time local units requires each actual partner prime to divide infinitely many later slopes, contrary to the small-prime sieve exclusions. This extra matching is not required of an arbitrary actual orbit.
+
 [Finite arithmetic checks](../tests/test_twelve_supplier_renewal.py) cover the displayed pair and block identity only. This argument is unformalized and for review.
 
 [recovery]: TWELVE-SUPPLIER-RENEWAL.md

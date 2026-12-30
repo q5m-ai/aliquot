@@ -82,6 +82,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Can prime distribution close this gap?](research/SUPPLIER-PRIME-APPROXIMATION.md) Conditional on ERH, one sequence of prime pairs can match every fixed modulus eventually and predict each next term to within polynomial error in the index, yet underestimate the second iterate by an unbounded factor. It is not an aliquot orbit.
 
+[Trying to force equality](research/EXACT-SUPPLIER-EQUALITY.md) shows why the local prime-selection conditions conflict with exact iteration. Two alternatives also fail: recycling primes at a fixed delay, and choosing factors within bounded additive errors of finitely many geometric growth patterns. Unrestricted equality remains open.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
