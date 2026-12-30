@@ -64,6 +64,45 @@ class TwelveSupplierRenewalTests(unittest.TestCase):
         self.assertNotEqual(formal_forms(path[-1], (5,))[-1] * 12,
                             _divisor_pair_sum(12*path[-1]))
 
+    def test_fresh_supplier_block_has_squarefree_total(self):
+        # Only the first two transitions have a genuine prime-pair endpoint.
+        a = [(4*r + 7)//3 for r in SUPPLIERS]
+        b = [7*(r + 1)//3 for r in SUPPLIERS]
+        for j, h in ((0, 1), (1, 2), (0, 2)):
+            source = SUPPLIERS[j] * PARTNERS[j]
+            total = prod(SUPPLIERS[j:h+1]) * PARTNERS[h]
+            terms = [prod(a[j:h]) * source]
+            terms.extend(b[i]*prod(SUPPLIERS[j:i+1])*prod(a[i+1:h]) for i in range(j, h))
+            self.assertEqual(sum(terms), total)
+            self.assertEqual(prod(p for p, _ in factorize(total)), total)
+            reduced = total // gcd(*terms)
+            self.assertEqual(prod(p for p, _ in factorize(reduced)), reduced)
+
+    def test_shared_endpoint_determinant_keeps_the_partner(self):
+        slope, offset = Fraction(1), Fraction(0)
+        endpoint = 714605
+        for j in reversed(range(len(SUPPLIERS))):
+            r, x = SUPPLIERS[j], PARTNERS[j]
+            offset += slope * (7*(r + 1)//3)
+            slope *= Fraction(4*r + 7, 3*r)
+            self.assertEqual(slope*r*x + offset, endpoint)
+            det = endpoint*offset.denominator - offset.numerator
+            self.assertEqual(det, slope.numerator * (r*x // gcd(slope.denominator, r*x)))
+            self.assertEqual(det % (9**(len(SUPPLIERS)-j)*x), 0)
+
+    def test_correct_next_supplier_does_not_make_the_predicted_partner_prime(self):
+        n, predicted = 12*113*31033, 12*5*949699
+        actual = 12*5*949663
+        self.assertEqual(factorize(31033), [(31033, 1)])
+        self.assertEqual(factorize(949699), [(949699, 1)])
+        self.assertEqual(factorize(949663), [(11, 1), (13, 1), (29, 1), (229, 1)])
+        self.assertEqual((31033 % 9, 949699 % 9, 949663 % 9), (1, 1, 1))
+        self.assertEqual(gcd(actual // 60, 30), 1)
+        self.assertEqual(predicted - actual, 12*5*36)
+        for source, output in ((n, actual), (actual, 137765820), (predicted, 102567660)):
+            self.assertEqual(aliquot_sum(source), output)
+            self.assertEqual(_divisor_pair_sum(source), output)
+
     def test_recent_suppliers_predict_the_residue_not_yet_the_integer(self):
         # Equation (3) omits the first supplier here. No prime assumption on
         # any later partner: the remainder of this test is formal arithmetic.

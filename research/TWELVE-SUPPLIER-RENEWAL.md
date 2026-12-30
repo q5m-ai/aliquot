@@ -117,6 +117,8 @@ For clarity, write $E(m)$ for the largest error over reduced classes modulo $m$ 
 
 The supply of 3 can be exact, with no large initial reserve and no repeated outside prime. But for a genuine infinite run, $c_i$ would eventually have to have **exactly one** prime factor $5\bmod27$ and a prime partner $1\bmod9$. There is then no freedom to sieve among many candidates for $r_i$. The construction uses that freedom precisely to avoid the required divisor. Nothing proves that the forced choice eventually fails for every list, or continues forever for one. Even excluding all these lists would leave other ways of paying for the old record gains in (1), including disappearing and returning factors. No bound on that sum for an arbitrary seed is proved here.
 
+[Following up with the extended Riemann hypothesis](SUPPLIER-PRIME-APPROXIMATION.md) tests whether prime distribution in the required progressions can turn these separate local solutions into one orbit. Even small relative errors combined with increasingly precise local agreement can produce unbounded errors on the second iterate.
+
 [Exact checks](../tests/test_twelve_supplier_renewal.py) concern the finite orbit and residue arithmetic, not the sieve, Dickson's conjecture or any infinite orbit. This is an unformalized argument for review.
 
 [sieve]: https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/

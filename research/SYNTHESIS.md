@@ -113,6 +113,8 @@ In contrast, a [divisor-only height bound](276-DIVISOR-GROWTH.md) proves the cli
 
 [Testing how the same multiplier is regenerated](TWELVE-SUPPLIER-RENEWAL.md) discards first occurrences of prime-power levels at total cost $O(\log\log M)$ in log record height. With an old factor 12 and two prime partners in specified classes, 3-adic contraction outpaces real growth. A late cofactor would be determined exactly by recent supplying primes. We construct a schedule of distinct suppliers with admissible linear forms at every finite length but no positive integer satisfying even the integrality conditions forever on any tail. Only the realization of arbitrarily long prefixes by genuine aliquot steps assumes Dickson’s prime-tuples conjecture. The schedule is chosen, not forced on an arbitrary orbit.
 
+[Trying to select the forced prime partners](SUPPLIER-PRIME-APPROXIMATION.md) finds that the direct block $abc$ comparison is automatic for distinct supplying primes. Conditional on ERH, a single sequence of prime pairs can even predict each step with summable relative errors, match every fixed modulus eventually, and supply each next designated prime exactly once. Yet the second iterate exceeds the prediction by an unbounded factor: the untested part of the actual successor can be highly abundant. The sequence does not follow the aliquot recurrence.
+
 None closes the remaining whole-orbit obligations. This synthesis
 consolidates the factor-transport work originally in PR #4 with the recovery
 work in PR #6. Notes 01–05 were already incorporated through PR #3; the summary

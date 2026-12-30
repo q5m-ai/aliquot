@@ -80,6 +80,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Which part of an aliquot record has to be regenerated?](research/TWELVE-SUPPLIER-RENEWAL.md) On an escape, prime powers seen at earlier record sources would account for almost all the logarithmic gain. For one pattern with the factor 12, the recent supplying primes would determine the whole late cofactor. A prescribed list passes every finite local test but no infinite tail can come from one positive starting integer.
 
+[Can prime distribution close this gap?](research/SUPPLIER-PRIME-APPROXIMATION.md) Conditional on ERH, one sequence of prime pairs can match every fixed modulus eventually and predict each next term to within polynomial error in the index, yet underestimate the second iterate by an unbounded factor. It is not an aliquot orbit.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
