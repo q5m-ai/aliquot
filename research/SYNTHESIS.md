@@ -109,6 +109,8 @@ In contrast, a [divisor-only height bound](276-DIVISOR-GROWTH.md) proves the cli
 
 [Using Langlands and cuspidal Hecke traces](LANGLANDS-ALIQUOT.md) gives the step ratio exactly as a second moment minus one. A common trace over many steps overestimates growth exponentially even on the fixed point 6. For any fixed horizon of at least two steps, simultaneous choices of prime factors give every pattern of growth versus descent across arbitrarily many seeds. This rules out deciding descent by the sign of a finite sum of multiplicative coefficients at the original index, not a seed-dependent descent proof.
 
+[Testing how the same multiplier is regenerated](TWELVE-SUPPLIER-RENEWAL.md) discards first occurrences of prime-power levels at total cost $O(\log\log M)$ in log record height. With an old factor 12 and two prime partners in specified classes, 3-adic contraction outpaces real growth. A late cofactor would be determined exactly by recent supplying primes. We construct a schedule of distinct suppliers with admissible linear forms at every finite length but no positive integer satisfying even the integrality conditions forever on any tail. Only the realization of arbitrarily long prefixes by genuine aliquot steps assumes Dickson’s prime-tuples conjecture. The schedule is chosen, not forced on an arbitrary orbit.
+
 None closes the remaining whole-orbit obligations. This synthesis
 consolidates the factor-transport work originally in PR #4 with the recovery
 work in PR #6. Notes 01–05 were already incorporated through PR #3; the summary
