@@ -35,6 +35,8 @@ $$\boxed{\displaystyle \liminf_{H\to\infty}\frac1{H^3}\sum_{h=1}^H B_h^2=0\quad\
 
 In fact a terminating or eventually periodic orbit has bounded $B_h$. An escape would have distinct positive terms, so the liminf is at least $1/(3N^2)$ by (1) and the sum of the first $H$ squares. Removing finitely many initial terms does not affect this lower bound. No monotonicity or rate of escape was assumed.
 
+[Attacking (2) with the actual successors](SYNTHETIC-SUCCESSORS.md) gives a negative term in an upper bound for the log gain. Only correlations of the same prime power at steps far apart in both time and value can offset it. A fixed-seed estimate for those correlations remains open.
+
 ## How to see the missing frequency
 
 The following quantitative use of the [profile explicit formula][explicit] is the main step. Take a nonzero smooth nonnegative bump supported in $[-1/8,1/8]$, convolve with its reflection and normalize the result $g$ to have $L^2$ norm one. Thus $\widehat g\ge0$. Put

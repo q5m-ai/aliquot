@@ -88,6 +88,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Testing a whole orbit on the nonzero zeta frequencies](research/SYNTHETIC-ALIQUOT.md) uses synthetic arithmetic cohomology conditionally. One fixed smooth test with polynomial amplification recovers the endpoint ratio for every fixed seed, but does not bound it. For changing seeds, actual blocks with nearly identical sizes, residues and near-doubling steps can have opposite spectral limits.
 
+[Bounding the amplified test using actual successors](research/SYNTHETIC-SUCCESSORS.md) isolates a correlation between steps far apart in time and value. The arithmetic bound gives an explicit threshold for escape; the comparison with a quadratic test on zeta zeros is conditional. No fixed-seed upper bound on that correlation is proved.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
