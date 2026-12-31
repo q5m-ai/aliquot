@@ -64,6 +64,8 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 [Following the divisors instead](research/276-DIVISOR-GROWTH.md) proves the climb must pass $1.23\times10^{215}$ before a drop. If term 2167 fails to set a fifth record, term 2166 already exceeds twice term 2162.
 
+[Can 276 keep the current factors of 3 and 11?](research/276-SUPPLIERS.md) An updated export verifies the orbit through 2169. The known divisors force membership in $6\bmod12$ through 2172, but two closely matched comparison numbers give different outcomes for renewal. A congruence invariant using a fixed list of prime divisors cannot certify perpetual growth, even with unbounded precision.
+
 [Can a higher return keep restarting?](research/SIX-28-HIGHER-RETURN.md) On 276, terms 8 and 44 meet the same prime-and-divisor condition. A two-step rule for returning to that condition works twice on one seed, but each restart consumes a finite power of 3. A different seed makes a higher return and then reaches zero without ever meeting the condition again.
 
 Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. Its code and results stay outside the served `site/` directory. Tests reproduce the [committed report](research/results/driver-six-100000.json).
@@ -71,6 +73,18 @@ Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. It
 No proof or disproof is claimed. Repository creation and project registration do not establish hosting acceptance.
 
 [Prime-exponent losses on escaping orbits (#41)](research/PRIME-EXPONENT-LOSSES.md) gives Omar Ismail's paper argument for both quantitative estimates. The [finite-height proof](research/PRIME-LOSS-FINITE-HEIGHT.md) is [checked in Lean](formal/Aliquot/Loss/DistinctPrimes.lean): on any positive nonrepeating orbit infinitely many **distinct primes** lose copies. Lean also proves the [weighted LCM estimate](formal/Aliquot/Loss/WeightedLimit.lean) and the [positive density of lost copies](research/RETROSPECTIVE-PRIME-LOSS.md) even after omitting any fixed number of primes chosen **after** seeing the prefix. See [formal coverage and reproduction instructions](formal/README.md).
+
+[Trying the truncated Vojta inequality on one orbit](research/VOJTA-ALIQUOT.md) **assumes** Theorem A of the December 11 arithmetic geometry manuscript. Under that hypothesis, a term whose size comes almost entirely from a few high prime powers has a successor whose size comes almost entirely from primes of exponent one. This bounds the speed of a hypothetical escape with at most two distinct primes per term, but does not bound its height.
+
+[Can a Hecke trace control the next aliquot index?](research/LANGLANDS-ALIQUOT.md) A cuspidal trace gives the exact growth of one step. But no finite linear combination of multiplicative coefficients at the seed can decide by its sign whether the orbit drops below the seed by step two, or by any other fixed horizon greater than one. This obstruction is unconditional; the test of joint Langlands equidistribution is separate.
+
+[Which part of an aliquot record has to be regenerated?](research/TWELVE-SUPPLIER-RENEWAL.md) On an escape, prime powers seen at earlier record sources would account for almost all the logarithmic gain. For one pattern with the factor 12, the recent supplying primes would determine the whole late cofactor. A prescribed list passes every finite local test but no infinite tail can come from one positive starting integer.
+
+[Can prime distribution close this gap?](research/SUPPLIER-PRIME-APPROXIMATION.md) Conditional on ERH, one sequence of prime pairs can match every fixed modulus eventually and predict each next term to within polynomial error in the index, yet underestimate the second iterate by an unbounded factor. It is not an aliquot orbit.
+
+[Trying to force equality](research/EXACT-SUPPLIER-EQUALITY.md) shows why the local prime-selection conditions conflict with exact iteration. Two alternatives also fail: recycling primes at a fixed delay, and choosing factors within bounded additive errors of finitely many geometric growth patterns. Unrestricted equality remains open.
+
+[An endpoint test for the same equality](research/SUPPLIER-ENDPOINT.md) keeps only the first prime pair fixed. If more than seven eighths of the formal paths can end with the same fractional part for arbitrarily long tests, that pair starts a genuine escaping orbit. No such pair is established. Letting the first pair vary can give 100% agreement without a single correct transition between the listed pairs.
 
 ## Python math and local verification
 
