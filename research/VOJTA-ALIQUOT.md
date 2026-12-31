@@ -266,8 +266,10 @@ All implicit constants here are absolute. Write (5) as
 $$U M ((p+1)V-2)+E,\qquad E=M+(p-1)C-Mp^{b+1}.$$
 
 In fact $E=(p-1)(C-M\sigma(V))\ne0$. Set $J=1+\log(2p)$ and
-$D=C_0\log H\log\log H$ with a sufficiently large absolute $C_0$.
-Since $b=O(H)$ and $p\le H^2$, Yu's estimate gives $v_2(E)\le D(K+J)$.
+$D=C_0(\log H)^2$ with a sufficiently large absolute $C_0$.
+Since $p\le H^2$ and $b=O(H)$, both $\log(2p)$ and $\log(3b)$ are
+$O(\log H)$. Taking $L=-Mp$ and $N=M+(p-1)C$ gives coefficients of
+log size $O(K+J)$, so Yu's estimate gives $v_2(E)\le D(K+J)$.
 If $a>v_2(E)$ then $v_2(E)=v_2(p-1)+K+A$, so this bounds $A=v_2(z)$ too.
 In all cases applying the estimate to (5) as a linear polynomial in $V$ gives
 $A\le D(K+J+a)$: the two coefficients have log size $O(K+J+a)$ and the
@@ -276,9 +278,12 @@ constant $M(1-2U)+(p-1)C$ is odd.
 Until the first time $a\le v_2(E)$, $K+J$ grows by at most a factor $1+D$
 per step. At that time, switching to $K+J+a$ costs at most one additional
 factor $1+D$, and thereafter this larger quantity grows by at most $1+D$
-per step. Thus after $r$ steps $K\le J(1+D)^{r+1}$. For
-$r<\log H/(4\log\log H)$ this is at most $H^{1/4+o(1)}$, too small to
-reach $\delta H$.
+per step. Thus after $r$ steps $K\le J(1+D)^{r+1}$. Since $J=O(\log H)$
+and $\log(1+D)=2\log\log H+O(1)$, for $r<\log H/(4\log\log H)$ we have
+
+$$\log\!\big(J(1+D)^{r+1}\big)\le (1/2+o(1))\log H.$$
+
+Hence $K\le H^{1/2+o(1)}=o(H)$, too small to reach $\delta H$.
 
 ## 3. Account for the whole crossing
 
