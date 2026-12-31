@@ -84,6 +84,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Trying to force equality](research/EXACT-SUPPLIER-EQUALITY.md) shows why the local prime-selection conditions conflict with exact iteration. Two alternatives also fail: recycling primes at a fixed delay, and choosing factors within bounded additive errors of finitely many geometric growth patterns. Unrestricted equality remains open.
 
+[An endpoint test for the same equality](research/SUPPLIER-ENDPOINT.md) keeps only the first prime pair fixed. If more than seven eighths of the formal paths can end with the same fractional part for arbitrarily long tests, that pair starts a genuine escaping orbit. No such pair is established. Letting the first pair vary can give 100% agreement without a single correct transition between the listed pairs.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).

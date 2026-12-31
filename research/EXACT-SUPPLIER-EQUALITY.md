@@ -137,4 +137,6 @@ Otherwise write $d=2^a x,e=2^a y$ with $x,y$ odd rational units. The next pair m
 
 At any exact step the integer $A_iX_i+B_i$ is already fixed. To continue, it must have exactly two prime factors in the required classes. If it does, the different classes force the ordered pair uniquely. A schedule could have a small, irregularly changing supplier and a much larger partner, with neither bounded-delay recycling nor bounded errors around finitely many scales. No argument above proves that this forced factorization continues forever for one seed or fails for every seed. Even excluding (1) entirely would not prove Catalan–Dickson.
 
+[Testing only the endpoint](SUPPLIER-ENDPOINT.md) gives an equivalent condition with no regularity hypotheses. Only the first pair must be fixed across finite tests. The later primes can change with the horizon, as can the real input and the target fractional part.
+
 [Finite checks](../tests/test_twelve_supplier_renewal.py) cover the arithmetic examples and valuation identities, not the infinite arguments. The proofs are for review, not formal verification.

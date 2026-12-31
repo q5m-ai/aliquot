@@ -117,6 +117,8 @@ In contrast, a [divisor-only height bound](276-DIVISOR-GROWTH.md) proves the cli
 
 [Trying to force exact equality](EXACT-SUPPLIER-EQUALITY.md) gives three unconditional exclusions. Matching the all-time local unit solutions conflicts with the prime selection sieve even without the deliberate obstructions. Recycling factors at a fixed delay is impossible. Even without recycling, neither factor can follow a finite set of multiples of $(4/3)^{i/2}$ to bounded additive error forever. The last two proofs use only the symmetric integer equation and oddness. Irregularly changing factors remain open.
 
+[An endpoint test for exact renewal](SUPPLIER-ENDPOINT.md) permits changing all but the first prime pair, the real input and the target fractional part at each horizon. At every position choose either factor's affine map by a fair coin. If more than $7/8$ of the formal endpoints share that fractional part for arbitrarily long tests, then the fixed initial pair starts an actual infinite growing orbit. A new maximum prime must divide the preceding output, which forces finite branching. Allowing the initial pair to change gives perfect concentration even when every internal equality fails. No fixed pair passing arbitrarily long tests is known here.
+
 None closes the remaining whole-orbit obligations. This synthesis
 consolidates the factor-transport work originally in PR #4 with the recovery
 work in PR #6. Notes 01–05 were already incorporated through PR #3; the summary
