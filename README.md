@@ -66,6 +66,8 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 [Can 276 keep the current factors of 3 and 11?](research/276-SUPPLIERS.md) An updated export verifies the orbit through 2169. The known divisors force membership in $6\bmod12$ through 2172, but two closely matched comparison numbers give different outcomes for renewal. A congruence invariant using a fixed list of prime divisors cannot certify perpetual growth, even with unbounded precision.
 
+[Five more records beyond the exact 276 prefix](research/276-COVERAGE.md): a new export verifies the orbit through 2170. Term 2171 is the first with 217 digits, beginning `11149210` and ending `4`. The orbit sets records through 2175 and must cross $2.989\times10^{216}$ before a drop. The exact value at 2171 remains unknown here.
+
 [Can a higher return keep restarting?](research/SIX-28-HIGHER-RETURN.md) On 276, terms 8 and 44 meet the same prime-and-divisor condition. A two-step rule for returning to that condition works twice on one seed, but each restart consumes a finite power of 3. A different seed makes a higher return and then reaches zero without ever meeting the condition again.
 
 Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. Its code and results stay outside the served `site/` directory. Tests reproduce the [committed report](research/results/driver-six-100000.json).

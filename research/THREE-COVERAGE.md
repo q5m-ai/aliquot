@@ -88,6 +88,8 @@ $$\begin{aligned}
 &\to124\cdot153476242009\to228\cdot67314141233.
 \end{aligned}$$
 
+In decimal, the path is `11129561495652 → 16206203581948 → 13069519017924 → 19031054009116 → 15347624201124`.
+
 **Why the repeat cannot last.** The shifts $q+41$ and $p+17$ give
 
 $$31(q+41)=83(p+17),\qquad 1767(p'+17)=2075(p+17).$$
@@ -110,5 +112,7 @@ On the **published** [OEIS A008892 b-file](https://oeis.org/A008892/b008892.txt)
 $$40<P_{2157}=(4/3)^{282}(7/6)^{501}(3/4)^{393}2^{-60}<41.$$
 
 This is a **lower factor for $W$**, not a prediction of the actual size. It is tiny compared with the observed growth. It can be erased by six further factors of $1/2$. Replay with `python3 research/certificates/three_coverage.py /path/to/b008892.txt` on the [same file as the checked-in excerpt](results/lehmer-276-published-prefix.json). The [replay](certificates/three_coverage.py) pins the file digest and uses exact fractions; it does not re-prove the historical factorizations. [Local tests](../tests/test_three_coverage.py) independently check the prime partners, the steps of the example and the bounds at small inputs.
+
+[Beyond the OEIS file](276-COVERAGE.md), replaying the FactorDB export gives $302<P_{2170}<303$. Four more credits are forced without knowing the exact next term: $560<P_{2174}<561$. The orbit must set five more records after 2170.
 
 **Open step.** It would suffice to show for 276 that the future losses from double misses and odd inputs do not outweigh the credits at 12 and 18 by a fixed positive amount per step forever. The finite prefix cannot do this: its contribution to the average tends to zero. I have neither proved that future balance nor found a renewable construction at the neutral boundary. No escaping seed is claimed.
