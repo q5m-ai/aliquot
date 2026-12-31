@@ -86,6 +86,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [An endpoint test for the same equality](research/SUPPLIER-ENDPOINT.md) keeps only the first prime pair fixed. If more than seven eighths of the formal paths can end with the same fractional part for arbitrarily long tests, that pair starts a genuine escaping orbit. No such pair is established. Letting the first pair vary can give 100% agreement without a single correct transition between the listed pairs.
 
+[Testing a whole orbit on the nonzero zeta frequencies](research/SYNTHETIC-ALIQUOT.md) uses synthetic arithmetic cohomology conditionally. One fixed smooth test with polynomial amplification recovers the endpoint ratio for every fixed seed, but does not bound it. For changing seeds, actual blocks with nearly identical sizes, residues and near-doubling steps can have opposite spectral limits.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
