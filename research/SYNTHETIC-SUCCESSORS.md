@@ -2,6 +2,8 @@
 
 **Partial result, not a solution.** I tried to prove [the fixed-seed spectral estimate (2)](SYNTHETIC-ALIQUOT.md). The upper bound below has a strictly negative term. The only contribution that could offset it in the limit measures correlations between **different steps**. Neither the diagonal nor pairs close in time or in value can pay for escape. The unresolved contribution comes from the **same prime power at distant steps**. A single entry into divisibility by 3 can produce a large contribution for arbitrarily long growing blocks on changing seeds.
 
+[Trying the reverse direction](THREE-COVERAGE.md) gives an arithmetic condition that would force escape and a large contribution at 3 on one seed, even if it repeatedly loses 3. No seed has been proved to maintain the condition.
+
 Write $n_0=N>0$, $n_{i+1}=s(n_i)=\sigma(n_i)-n_i$, and put $x_i=s(n_i)$ for $0\le i<H$. Use natural logs. The target concerns $B_h$, an amplified norm on the nonzero zeta frequencies, with $B_h\le n_h/N$. Here we first bound the actual endpoint, without RH. The [short-pulse formula](SYNTHETIC-ALIQUOT.md#how-to-see-the-missing-frequency) then gives a test on the same zeros **without taking powers or multiplying steps together**.
 
 ## A bound with negative drift

@@ -90,6 +90,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [Bounding the amplified test using actual successors](research/SYNTHETIC-SUCCESSORS.md) isolates a correlation between steps far apart in time and value. The arithmetic bound gives an explicit threshold for escape; the comparison with a quadratic test on zeta zeros is conditional. No fixed-seed upper bound on that correlation is proved.
 
+[Trying to force the signal at 3](research/THREE-COVERAGE.md) gives a sufficient condition for escape: an even orbit above 6 with a multiple of 3 in every adjacent pair grows at least quadratically, despite possible decreases. A more flexible lower bound tolerates consecutive misses. Its finite success on 276 does not establish escape.
+
 ## Python math and local verification
 
 Python **3.11+** is the authoritative research implementation. No runtime or test dependencies are needed. Run commands from the repository root; installation is optional (`python3 -m pip install .` provides the `aliquot` command).
