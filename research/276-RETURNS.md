@@ -168,6 +168,8 @@ the original per-edge credit product is $7/8$. Here $g=1$ really occurs ($355348
 
 **For 276.** From $X$ to any subsequent $A$-term at most $N$, on an all-even segment, the total counts satisfy $2^c(4/3)^d>(367/100)(7/6)>4$ since $X/N>367/100$ and there must be at least one loss excursion. Thus at least three double misses are necessary. If neither exception occurs, the lower bound improves to $(367/100)K_*>(4/3)^7$: when $c=0$ at least **eight** are necessary. With neither exception, if there are just three, all must have $2\parallel n$ and be consecutive. Otherwise entry into a second run supplies another $55/48$ on a distinct loss edge, pushing the bound above $2^3$. This covers reentry at indices 793–2170 since they all belong to $A$. Earlier targets are smaller than $L^{3/4}<10^{162}$ by §2. Even without a complete return, the weight can shrink by at most a factor two per double miss and not at all elsewhere. Since $X>2^{180}\cdot10^{162}$, an all-even reentry at an earlier index needs more than 180 double misses.
 
+[Charging every run separately](LOSS-EXCURSIONS.md) gives a stronger balance test. If all recaptures are into $B$ and double misses are isolated, it excludes all-even returns from $X$ to indices 0–2170 before step 2188. Two isolated double misses in one excursion can already cause a net drop on a different seed, without either fourth-power exception.
+
 **Stopping point.** We cannot force another return to $A$, bound the costs on indefinitely many such returns, or exclude prolonged odd stretches. Nor do the known residues eliminate all three sparse forms in §4. The missing complete value is still $n_{2171}$.
 
 ## Checks
