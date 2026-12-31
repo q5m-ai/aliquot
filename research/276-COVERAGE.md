@@ -8,6 +8,8 @@ Write $n_0=276$ and $n_{i+1}=s(n_i)=\sigma(n_i)-n_i$. The [FactorDB export][expo
 
 These are finite results. Neither the exact next divisor sum nor escape is established. No RH, distribution hypothesis or assumed number of prime factors of the residual composite is used.
 
+[What happens after the fifth record?](276-RETURNS.md) The next export lists a 52-digit prime factor of $C$ below, leaving a 142-digit composite. A parity and inverse-image argument excludes a return at 2177 to any of indices 0–1664, but not all shorter cycles.
+
 ## The known term and the first unknown term
 
 The two additional prime labels at index 2169 are [recorded here](certificates/coverage_276.py). Their product equals the former 134-digit residual. Applying the divisor sum gives this exact value (join the lines):

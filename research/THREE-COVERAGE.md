@@ -115,4 +115,6 @@ This is a **lower factor for $W$**, not a prediction of the actual size. It is t
 
 [Beyond the OEIS file](276-COVERAGE.md), replaying the FactorDB export gives $302<P_{2170}<303$. Four more credits are forced without knowing the exact next term: $560<P_{2174}<561$. The orbit must set five more records after 2170.
 
+[Counting entire returns instead](276-RETURNS.md#5-an-escape-criterion-allowing-consecutive-misses) gives a repeatable rule allowing two consecutive double misses in certain positions, and a three-edge argument can also pay for an isolated odd term. It is not known that 276 can keep making these returns.
+
 **Open step.** It would suffice to show for 276 that the future losses from double misses and odd inputs do not outweigh the credits at 12 and 18 by a fixed positive amount per step forever. The finite prefix cannot do this: its contribution to the average tends to zero. I have neither proved that future balance nor found a renewable construction at the neutral boundary. No escaping seed is claimed.

@@ -68,6 +68,8 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 [Five more records beyond the exact 276 prefix](research/276-COVERAGE.md): a new export verifies the orbit through 2170. Term 2171 is the first with 217 digits, beginning `11149210` and ending `4`. The orbit sets records through 2175 and must cross $2.989\times10^{216}$ before a drop. The exact value at 2171 remains unknown here.
 
+[How far could 276 fall?](research/276-RETURNS.md) None of steps 2171–2177 can revisit any of indices 0–1664. A new prime label still leaves a 142-digit composite at 2170. A separate growth criterion can tolerate consecutive misses of 3 and certain isolated odd terms; no permanent growth is established.
+
 [Can a higher return keep restarting?](research/SIX-28-HIGHER-RETURN.md) On 276, terms 8 and 44 meet the same prime-and-divisor condition. A two-step rule for returning to that condition works twice on one seed, but each restart consumes a finite power of 3. A different seed makes a higher return and then reaches zero without ever meeting the condition again.
 
 Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. Its code and results stay outside the served `site/` directory. Tests reproduce the [committed report](research/results/driver-six-100000.json).

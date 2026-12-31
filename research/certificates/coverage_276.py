@@ -34,6 +34,13 @@ C = int(
 )
 B = 2**30
 
+# Later FactorDB snapshot (276-RETURNS.md): one more prime in the same row.
+P52 = 4743191254009393170253819550665752020805247638343087
+R = int(
+    '74054383715229466926649093534903698469425258027874424112350181372290246'
+    '48929895353949690398927493090785071448546733729038820569293242973752561'
+)
+
 
 def check_row():
     if P * Q != previous.C or gcd(P, Q) != 1 or gcd(previous.D, previous.C) != 1:
@@ -42,6 +49,8 @@ def check_row():
         raise ValueError('Unexpected successor of the previous record')
     if D * C != N or gcd(D, C) != 1 or pow(2, C - 1, C) == 1:
         raise ValueError('Invalid partial row or missing compositeness witness')
+    if P52 * R != C or gcd(P52, R) != 1 or pow(2, R - 1, R) == 1:
+        raise ValueError('Invalid update to row 2170 or missing compositeness witness')
 
 
 def coprime_to_odds(c, bound):
@@ -59,21 +68,43 @@ def first_interval():
     return G * C - N, G * C * F(B + 1, B)**21 - N
 
 
+def check_return_window(terms):
+    """Finite checks for n_2177 rejoining the published prefix (276-RETURNS.md)."""
+    lower = 99635 * 10**211
+    if not (max(terms[:1662])**4 < lower**3
+            and max(terms[:1664])**4 < 16 * lower**3
+            and max(terms[:1767])**6 < lower**5
+            and 5 * max(terms[:1767]) < lower
+            and terms[1664] % 5 == 1):
+        raise ArithmeticError('Unexpected historical height or residue')
+    candidates = [i for i, n in enumerate(terms) if lower < (n - 1)**2 < 10**221]
+    if candidates != list(range(1137, 1179)):
+        raise ArithmeticError('Unexpected prime-square return window')
+    for i in candidates:
+        q = terms[i] - 1
+        if pow(2, q - 1, q) == 1:
+            raise ArithmeticError(f'Missing compositeness witness at index {i}')
+    print('Checked the prefix bounds and 42 exclusions of prime-square returns.')
+
+
 def replay(path):
     from flint import fmpz
 
     labels = previous.check_prefix(path) | {P, Q, *OUTSIDE}
-    for p in labels:
+    for p in labels | {P52}:
         if fmpz(p).is_prime() != 1:
             raise ArithmeticError(f'Unproved prime label: {p}')
     with path.open(encoding='ascii') as rows:
         terms = [int(row.split()[2]) for row in islice(rows, 2170)]
         if next(rows).split()[:3] != ['2170', '.', str(N)]:
             raise ValueError('Wrong row 2170')
-    counts, value = score([*terms, N])
+    terms.append(N)
+    check_return_window(terms)
+    counts, value = score(terms)
     if counts != {F(4, 3): 282, F(7, 6): 514, F(1): 921, F(3, 4): 393, F(1, 2): 60}:
         raise ArithmeticError('Unexpected prefix credits')
-    print(f'2170 steps from 276; {len(labels)} distinct labels including the partial row.')
+    print(f'2170 steps from 276; {len(labels)} distinct labels including the original partial row.')
+    print(f'After the row 2170 update: {len(labels | {P52})} distinct prime labels.')
     print('Integer parts of P_2170 and P_2174:', int(value), int(value * F(7, 6)**4))
 
 
