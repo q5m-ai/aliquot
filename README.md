@@ -98,6 +98,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [An endpoint test for the same equality](research/SUPPLIER-ENDPOINT.md) keeps only the first prime pair fixed. If more than seven eighths of the formal paths can end with the same fractional part for arbitrarily long tests, that pair starts a genuine escaping orbit. No such pair is established. Letting the first pair vary can give 100% agreement without a single correct transition between the listed pairs.
 
+[Scored exterior powers and survival](research/SCORED-SURVIVAL.md) encode exactly which seeds reach each exit above a ceiling. A proposed bound using prime weights gives no saving even on 504, which reaches zero in ten steps. The edges defeating it are genuine and their prime-exponent changes balance, but their endpoints do not join.
+
 [One polynomial for the exact orbit](research/SINGLE-FOLD-ORBITS.md) shows that no fixed algebraic curve in step number and value can account for a positive fraction of arbitrarily long intervals on an escape. Conditional on the single-fold and height manuscripts, the proposed geometric test nevertheless gives false positives even at large prime seeds: fixing the seed after taking the Zariski closure of genuine computations loses information.
 
 [Testing the spectral kernel of the entire map](research/SPECTRAL-KERNEL.md) gives a uniform bound for continuous tests of residues and normalized time. It also shows why the bound does not settle the problem: two maps have the same closed graph in those measurements and the same fixed-depth statistics as the aliquot map, yet only one has an escaping orbit. Neither comparison map is the aliquot map.
