@@ -74,6 +74,8 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 [How often can costly losses recur?](research/SEVEN-FREQUENCY.md) Two losses can exhaust a three-level count modulo 7 and force recovery through a multiple of 28. This gives a sufficient escape test from adjacent residues modulo 84. On 276 it charges nothing from step 636 to 2174 despite 120 double misses. The future rate and evenness remain unknown.
 
+[Using the new truncated Vojta inequality on a whole block](research/VOJTA-LOSS-FREQUENCY.md): under that theorem and explicit restrictions on the other terms, frequent losses from `2r²p` with a large square factor would force one polynomial relation to recur. The argument does not bound the frequent-loss case for prime partners alone, or establish those restrictions on 276.
+
 [Can a higher return keep restarting?](research/SIX-28-HIGHER-RETURN.md) On 276, terms 8 and 44 meet the same prime-and-divisor condition. A two-step rule for returning to that condition works twice on one seed, but each restart consumes a finite power of 3. A different seed makes a higher return and then reaches zero without ever meeting the condition again.
 
 Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. Its code and results stay outside the served `site/` directory. Tests reproduce the [committed report](research/results/driver-six-100000.json).

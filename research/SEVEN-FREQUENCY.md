@@ -169,6 +169,8 @@ $$\max_{0\le l\le L}(al-bH_l)\ge 8\log L-O_{x,m}(\log\log L),\qquad H_0=0.$$
 
 Indeed (5) gives $T=O_{x,m}(L)$ for bounded $m$ as $L\to\infty$. At least $H_L/m$ distinct minima occur at recaptures; one corresponding term is at least $4(H_L/m)^8$. But up to any position the partial product of the $s(d)/d$ is at most twice the largest completed product, including the empty one: inside a return each full loss passage costs $55/96<1$, and before completion the largest initial gain is at most $(7/6)(55/36)<2$. The log corrections total $O_m(\log\log L)$. Comparing heights proves the claim. So the fresh-core construction cannot follow a schedule $H_l=(a/b)l+O(1)$ indefinitely from any fixed start. The obstruction does not assume Dickson's prime-tuples conjecture.
 
+[Applying the truncated Vojta inequality to whole blocks](VOJTA-LOSS-FREQUENCY.md) gives a different restriction on the composite exceptions $2r^2p$. Under explicit size and background hypotheses their positive density would force a recurring polynomial relation. For prime sources $2p$ alone on that background, the resulting height bound is automatic.
+
 ## Checks and limit
 
 [Residue counter](certificates/seven_frequency.py) and [offline tests](../tests/test_seven_frequency.py). A separate finite-state check keeps all even residue pairs modulo 84 except impossible changes at exact 2-exponent one. Given the forced source divisors, it relaxes the lower multipliers and verifies every edge against the resulting bounds, certifying closure for **all** lengths, not just sampled paths. The [decreasing examples](../tests/test_loss_excursions.py) have independent prime certificates and divisor enumeration. For the full prefix use the [same export](276-RETURNS.md#checks):
