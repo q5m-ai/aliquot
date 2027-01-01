@@ -7,6 +7,7 @@ import unittest
 
 from aliquot.certified import CertifiedFactorizer, verify_certificates, verify_factor_product
 from aliquot.two_adic import _divisor_pair_sum
+from research.certificates import seven_frequency as seven
 from research.certificates.coverage_276 import N
 from research.certificates.suppliers_276 import N as PREVIOUS
 
@@ -34,6 +35,7 @@ class LossExcursions(unittest.TestCase):
         self.assertEqual([n % 12 for n in path], residues)
         self.assertTrue(all(n > 6 for n in path))
         self.assertLess(path[-1], path[0])
+        self.assertGreater(seven.height(path[-1]), seven.height(path[0])*seven.count(path).lower)
         engine = CertifiedFactorizer(max_work=2_000_000, max_bits=96)
         labels = [engine.factor(n) for n in path[:-1]]
         proven = verify_certificates(engine.export_certificates())
@@ -46,6 +48,7 @@ class LossExcursions(unittest.TestCase):
 
     def test_one_double_miss_with_direct_recapture(self):
         self.check_return(DIRECT, [6, 0, 2, 4, 6])
+        self.assertEqual(seven.count(DIRECT), seven.Counts(1, 1, 0, 0, 1, 0))
         self.assertEqual(DIRECT[-2], 4 * 13**4 * 1902049)
         self.assertLess(5 * DIRECT[-1], 4 * DIRECT[0])
         for n, y in pairwise(DIRECT):
@@ -55,6 +58,17 @@ class LossExcursions(unittest.TestCase):
         labels = self.check_return(VIA_12, [6, 0, 2, 4, 0, 2, 4, 0, 6])
         self.assertTrue(all(e <= 2 for row in labels for _, e in row))
         self.assertLess(10 * VIA_12[-1], 9 * VIA_12[0])
+        self.assertEqual(seven.count(VIA_12), seven.Counts(1, 2, 0, 3, 0, 0))
+        self.assertEqual([n//2 % 84 for n in VIA_12 if seven.state(n) == 'C'], [13, 1])
+        # The two-adic test for a second loss is tight: the first recapture
+        # cancels at depth five, whereas the second does not.
+        def nu(n):
+            return (n & -n).bit_length() - 1
+
+        self.assertEqual([nu(127*n+3492) for n in VIA_12[1::3]], [8, 7, 4])
+        self.assertEqual([nu(VIA_12[i]+VIA_12[i+1]) for i in (3, 6)], [5, 5])
+        self.assertEqual([VIA_12[i]//36 % 256 for i in (1, 4)], [33, 129])
+        self.assertEqual(VIA_12[3]//4 % 16, 15)
         # Invert twice from the last q = 5 mod 12 to get the search progression.
         q, modulus = 5, 12
         for _ in range(2):

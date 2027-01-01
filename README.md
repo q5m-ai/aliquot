@@ -72,6 +72,8 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 [Does recovering 3 cover the loss?](research/LOSS-EXCURSIONS.md) Not always. When the return to `6 mod 12` comes from a multiple of 12, exactly one edge missing 3 at both ends still forces growth. Two isolated such edges can cost over 10%. From step 2174 of 276, if the path stays even, each recovery of 3 lands on a multiple of 12 and no three consecutive terms miss 3, it cannot revisit indices 0–2170 before 2188. These conditions are not established for 276.
 
+[How often can costly losses recur?](research/SEVEN-FREQUENCY.md) Two losses can exhaust a three-level count modulo 7 and force recovery through a multiple of 28. This gives a sufficient escape test from adjacent residues modulo 84. On 276 it charges nothing from step 636 to 2174 despite 120 double misses. The future rate and evenness remain unknown.
+
 [Can a higher return keep restarting?](research/SIX-28-HIGHER-RETURN.md) On 276, terms 8 and 44 meet the same prime-and-divisor condition. A two-step rule for returning to that condition works twice on one seed, but each restart consumes a finite power of 3. A different seed makes a higher return and then reaches zero without ever meeting the condition again.
 
 Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. Its code and results stay outside the served `site/` directory. Tests reproduce the [committed report](research/results/driver-six-100000.json).

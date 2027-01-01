@@ -78,6 +78,8 @@ $$\liminf_{L\to\infty} H_L/L\le\log K/\log(96/55).$$
 
 For example, **28 double misses per 27 loss excursions** suffice, distributed arbitrarily, since $F^{27}m>1$. By contrast $F^{26}m<1$. The conditional result below permits arbitrarily many consecutive groups of 26 excursions, each group with 27 isolated double misses and net shrinkage. This does not show such a balance can persist forever.
 
+[A modulo-7 frequency bound](SEVEN-FREQUENCY.md) limits exposed double misses between visits and can pay for a second one when it forces recovery through a multiple of 28. The same note identifies a 2-adic cancellation in the decreasing example and a necessary prime-reuse rate for iterating the construction below on a fixed seed.
+
 ### What this excludes on 276
 
 Use [the verified prefix and five-record bounds](276-COVERAGE.md): $N=n_{2170}$, $X=n_{2174}\in A$, $X/N>367/100$. Every term before index 2170 is at most the previous record $n_{2169}<7N/10$.

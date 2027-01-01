@@ -11,6 +11,7 @@ from math import gcd, prod
 from pathlib import Path
 
 from research.certificates import suppliers_276 as previous
+from research.certificates.seven_frequency import Counts, count
 from research.certificates.three_coverage import score
 
 
@@ -87,6 +88,19 @@ def check_return_window(terms):
     print('Checked the prefix bounds and 42 exclusions of prime-square returns.')
 
 
+def check_seven_frequency(terms):
+    """Check the fixed prefix inputs to SEVEN-FREQUENCY.md, not a future rate."""
+    if any(n % 12 == 6 for n in terms[:793]) or max(terms[:793]) >= 524 * 10**76:
+        raise ArithmeticError('Unexpected visit or height before the first A term')
+    if count(terms) != Counts(0, 228, 225, 261, 0, 0):
+        raise ArithmeticError('Unexpected modulo-seven counts')
+    if (any(n % 12 != 6 for n in terms[793:])
+            or any(n % 28 or n % 8 != 4 for n in terms[637:793])
+            or count(terms[636:]) != Counts(0, 1, 119, 0, 0, 0)):
+        raise ArithmeticError('Unexpected protected block')
+    print('First A at 793; 261 units through 2170. Steps 636–2170: 120 double misses, zero units.')
+
+
 def replay(path):
     from flint import fmpz
 
@@ -100,6 +114,7 @@ def replay(path):
             raise ValueError('Wrong row 2170')
     terms.append(N)
     check_return_window(terms)
+    check_seven_frequency(terms)
     counts, value = score(terms)
     if counts != {F(4, 3): 282, F(7, 6): 514, F(1): 921, F(3, 4): 393, F(1, 2): 60}:
         raise ArithmeticError('Unexpected prefix credits')
