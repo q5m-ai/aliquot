@@ -566,6 +566,8 @@ would simply restate the missing theorem.
 
 ### Testing the entire transformation
 
+[The exact orbit as a Diophantine equation](SINGLE-FOLD-ORBITS.md) separates an unconditional arithmetic restriction from a conditional geometric obstruction. On every escape the times when the step number and value lie on any fixed algebraic curve have zero upper Banach density. The single-fold construction gives one complete nonnegative witness per surviving step. On escape, integral-point finiteness would force a subvariety not of log general type projecting densely onto time, value and two machine coordinates. But the truncated height inequality and invariance of log volume imply that this geometry is present even for sufficiently large primes if we first take the Zariski closure of the genuine computations over all seeds. At a prime only two actual witnesses exist.
+
 [The bounded spectral kernel](SPECTRAL-KERNEL.md) detects even one escaping component at a unit phase of infinite order. But taking the closed graph in all residues, all Mellin phases and the step ratio admits every positive $k\sigma(n)-n$ in place of $s(n)$. Two sparse modifications have that same closed graph but give opposite answers for the bounded kernel. For each fixed depth they agree with the true map through that depth on a density-one set of starts. This also obstructs using uniform bounds on normalized arithmetic tensor curve time readings alone, conditional on Papers II and IV. A fixed-seed weighted defect distinguishes the two situations; no lower bound for every seed of the true map is known here.
 
 ### Network follow-up: stop at the missing merger mechanism
