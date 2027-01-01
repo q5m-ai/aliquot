@@ -564,6 +564,10 @@ insufficient: actual transitions, all necessary exits, and finite returns
 must be controlled. Defining X by demanding successful future iterations
 would simply restate the missing theorem.
 
+### Testing the entire transformation
+
+[The bounded spectral kernel](SPECTRAL-KERNEL.md) detects even one escaping component at a unit phase of infinite order. But taking the closed graph in all residues, all Mellin phases and the step ratio admits every positive $k\sigma(n)-n$ in place of $s(n)$. Two sparse modifications have that same closed graph but give opposite answers for the bounded kernel. For each fixed depth they agree with the true map through that depth on a density-one set of starts. This also obstructs using uniform bounds on normalized arithmetic tensor curve time readings alone, conditional on Papers II and IV. A fixed-seed weighted defect distinguishes the two situations; no lower bound for every seed of the true map is known here.
+
 ### Network follow-up: stop at the missing merger mechanism
 
 [Note 20](COALESCENCE.md) tries descent through coalescence rather than requiring

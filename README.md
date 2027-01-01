@@ -98,6 +98,8 @@ No proof or disproof is claimed. Repository creation and project registration do
 
 [An endpoint test for the same equality](research/SUPPLIER-ENDPOINT.md) keeps only the first prime pair fixed. If more than seven eighths of the formal paths can end with the same fractional part for arbitrarily long tests, that pair starts a genuine escaping orbit. No such pair is established. Letting the first pair vary can give 100% agreement without a single correct transition between the listed pairs.
 
+[Testing the spectral kernel of the entire map](research/SPECTRAL-KERNEL.md) gives a uniform bound for continuous tests of residues and normalized time. It also shows why the bound does not settle the problem: two maps have the same closed graph in those measurements and the same fixed-depth statistics as the aliquot map, yet only one has an escaping orbit. Neither comparison map is the aliquot map.
+
 [Testing a whole orbit on the nonzero zeta frequencies](research/SYNTHETIC-ALIQUOT.md) uses synthetic arithmetic cohomology conditionally. One fixed smooth test with polynomial amplification recovers the endpoint ratio for every fixed seed, but does not bound it. For changing seeds, actual blocks with nearly identical sizes, residues and near-doubling steps can have opposite spectral limits.
 
 [Bounding the amplified test using actual successors](research/SYNTHETIC-SUCCESSORS.md) isolates a correlation between steps far apart in time and value. The arithmetic bound gives an explicit threshold for escape; the comparison with a quadratic test on zeta zeros is conditional. No fixed-seed upper bound on that correlation is proved.
