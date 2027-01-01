@@ -180,4 +180,4 @@ python3 -m unittest discover -s tests -p 'test_seven_frequency.py' -v
 uv run --isolated --no-project --with python-flint==0.9.0 python -m research.certificates.coverage_276 --export /tmp/276.elf
 ```
 
-**Still missing.** At $2p$ with $p\equiv73\pmod{84}$ the level stays at 1. Intervening steps with exact 2-exponent two preserve that level. Nothing here prevents repeated charges, exact valuation cancellations, or repeated use of a small core prime. We cannot establish (4) or exclude odd exits for the continuation of 276. The finite stretch without a charge contributes nothing to the limiting average.
+**Still missing.** At $2p$ with $p\equiv73\pmod{84}$ the level stays at 1. Intervening steps with exact 2-exponent two preserve that level. [A conditional spectral bound](TENSOR-PRIME-SWITCHES.md) restricts switches between two long repeated recovery patterns at those losses. It still permits repeated charges, exact valuation cancellations and repeated use of a small core prime. We cannot establish (4) or exclude odd exits for the continuation of 276. The finite stretch without a charge contributes nothing to the limiting average.

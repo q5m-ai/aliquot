@@ -76,6 +76,8 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 [Using the new truncated Vojta inequality on a whole block](research/VOJTA-LOSS-FREQUENCY.md): under that theorem and explicit restrictions on the other terms, frequent losses from `2r²p` with a large square factor would force one polynomial relation to recur. The argument does not bound the frequent-loss case for prime partners alone, or establish those restrictions on 276.
 
+[Switches between repeated prime losses](research/TENSOR-PRIME-SWITCHES.md): a joint trace on arithmetic tensor curve covers gives a conditional obstruction to switching between long runs of two different recovery patterns, independent of the size of the prime partners. A verified six-step example loses over 65% with both primes in the charged class 73 modulo 84. No general frequency bound follows.
+
 [Can a higher return keep restarting?](research/SIX-28-HIGHER-RETURN.md) On 276, terms 8 and 44 meet the same prime-and-divisor condition. A two-step rule for returning to that condition works twice on one seed, but each restart consumes a finite power of 3. A different seed makes a higher return and then reaches zero without ever meeting the condition again.
 
 Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. Its code and results stay outside the served `site/` directory. Tests reproduce the [committed report](research/results/driver-six-100000.json).
