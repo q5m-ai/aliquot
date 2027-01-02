@@ -32,6 +32,8 @@ The affine iteration and large-prime count below adapt [his
 first-crossing argument][count]. We use the height inequality to handle
 **both exponents growing simultaneously**, not to assume that one stays small.
 
+[A block version for losses of 3](VOJTA-LOSS-FREQUENCY.md) applies the same height inequality to the derivatives of several successor equations simultaneously, including a polynomial alternative for the exceptional set.
+
 ## The condition on an unrestricted escape
 
 A positive nonrepeating orbit tends to infinity: each finite set can be visited

@@ -6,6 +6,27 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 **Start here:** [Research synthesis](research/SYNTHESIS.md) — the result map for notes 01–20 and the composite-renewal follow-up, exact failure cases, attribution, bounded evidence, and the remaining contradiction/recovery obligations. It distinguishes progress within this investigation from a claimed advance or solution to the conjecture.
 
+## The fixed-seed research program
+
+Can we rule out escape for **every** seed, or prove it for **one**? A growing block of any prescribed length is not enough if the starting integer changes with the length. The following results leave both questions open. The [research synthesis](research/SYNTHESIS.md#testing-the-entire-transformation) explains where the general arguments stop.
+
+### Arguments that apply to any hypothetical escape
+
+- [Nonzero zeta frequencies](research/SYNTHETIC-ALIQUOT.md) recover the growth of a fixed orbit under the stated spectral assumptions. The [arithmetic successor bound](research/SYNTHETIC-SUCCESSORS.md) needs no RH: escape requires a persistent correlation between distant steps. No upper bound below the required threshold was found.
+- [Closing the spectral graph](research/SPECTRAL-KERNEL.md) loses the exact successor. Two comparison maps share the same closed measurements as the aliquot map and agree with it for almost all starts at each fixed horizon. Only one comparison map has an escape.
+- [Time and value on algebraic curves](research/SINGLE-FOLD-ORBITS.md): on any escape, the fraction of hits on a fixed curve tends to zero uniformly over long intervals. The separate, conditional geometric test fails even at prime seeds if we take the closure over all seeds before fixing one.
+- [Record entropy](research/RECORD-ENTROPY.md): for any fixed modulus, knowing which record crossed a logarithmically sampled height reveals asymptotically no information about the height’s residue. The position within the jump matters.
+- [Scored exterior powers](research/SCORED-SURVIVAL.md) detect which seeds reach each exit above a ceiling. A proposed upper bound using prime weights gives no saving even on 504, which reaches zero in ten steps. The growing edges defeating it balance every prime exponent but do not form a path.
+
+### Growth criteria and their limits
+
+- [A multiple of 3 in every adjacent pair](research/THREE-COVERAGE.md) forces at least quadratic growth on an even tail above 6. When both terms miss 3, [recovering 3 later](research/LOSS-EXCURSIONS.md) can still leave a net loss. A [count modulo 7](research/SEVEN-FREQUENCY.md) bounds the losses between certain residue changes but not their frequency.
+- [Truncated Vojta inequalities](research/VOJTA-LOSS-FREQUENCY.md) constrain certain square-factor losses and [joint number-field spectra](research/TENSOR-PRIME-SWITCHES.md) constrain switches between long repeated prime-cofactor patterns. Both arguments are conditional and neither covers arbitrary changing factors.
+
+### What follows for 276
+
+The FactorDB snapshots used here reach index 2170, starting at index 0. The [next five terms must set records](research/276-COVERAGE.md). Term 2171 has 217 digits, starts with `11149210` and ends in `4`. [None of indices 2171–2177 can revisit indices 0–1664](research/276-RETURNS.md). These are deductions about later terms, not a new complete term or evidence of divergence.
+
 ## Milestones
 
 1. **PR #1 — interactive research site:** adapt the supplied Aliquot HTML explorer, add the standard q5m research header/footer, and establish testing/hosting at the requested `aliquot.q5m.ai` hostname. This is a development milestone, not a production release.

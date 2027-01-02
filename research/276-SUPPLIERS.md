@@ -1,6 +1,8 @@
 # Can the current supply of 3 and 11 keep 276 growing?
 
-**Unresolved.** With $n_0=276$ and $n_{i+1}=s(n_i)=\sigma(n_i)-n_i$, the [published data][export] now go seven steps beyond the [earlier snapshot](ALPOGE-276-RECORDS.md). Every term from index 793 through 2169 is $6\bmod 12$. We can prove membership through **2172** without knowing the next exact value. But two very close replacements for term 2169, keeping all its listed prime powers, behave differently at the crucial supply test. Neither is a term we have identified on 276.
+**Update:** [The next export](276-COVERAGE.md) completes the residual at 2169. Its actual successor retains the exact 1782 core. It forces five records after 2170, not permanent renewal. The partial-row argument below concerns the earlier snapshot.
+
+**Unresolved.** With $n_0=276$ and $n_{i+1}=s(n_i)=\sigma(n_i)-n_i$, the [published data][export] in this snapshot go seven steps beyond the [earlier snapshot](ALPOGE-276-RECORDS.md). Every term from index 793 through 2169 is $6\bmod 12$. We can prove membership through **2172** without knowing the next exact value. But two very close replacements for term 2169, keeping all its listed prime powers, behave differently at the crucial supply test. Neither is a term we have identified on 276.
 
 There is also a limitation on **any** attempt to prove permanent growth by tracking a fixed list of prime divisors. Even if the precision can increase without limit and the rule can check residues at arbitrary additional primes not dividing the current number, such congruence classes cannot give a nonempty forward-invariant set on which every step grows. The proof below changes representatives; it does **not** force a drop on 276.
 
