@@ -6,6 +6,27 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 **Start here:** [Research synthesis](research/SYNTHESIS.md) — the result map for notes 01–20 and the composite-renewal follow-up, exact failure cases, attribution, bounded evidence, and the remaining contradiction/recovery obligations. It distinguishes progress within this investigation from a claimed advance or solution to the conjecture.
 
+## The fixed-seed research program
+
+Can we rule out escape for **every** seed, or prove it for **one**? A growing block of any prescribed length is not enough if the starting integer changes with the length. The following results leave both questions open. The [research synthesis](research/SYNTHESIS.md#testing-the-entire-transformation) explains where the general arguments stop.
+
+### Arguments that apply to any hypothetical escape
+
+- [Nonzero zeta frequencies](research/SYNTHETIC-ALIQUOT.md) recover the growth of a fixed orbit under the stated spectral assumptions. The [arithmetic successor bound](research/SYNTHETIC-SUCCESSORS.md) needs no RH: escape requires a persistent correlation between distant steps. No upper bound below the required threshold was found.
+- [Closing the spectral graph](research/SPECTRAL-KERNEL.md) loses the exact successor. Two comparison maps share the same closed measurements as the aliquot map and agree with it for almost all starts at each fixed horizon. Only one comparison map has an escape.
+- [Time and value on algebraic curves](research/SINGLE-FOLD-ORBITS.md): on any escape, the fraction of hits on a fixed curve tends to zero uniformly over long intervals. The separate, conditional geometric test fails even at prime seeds if we take the closure over all seeds before fixing one.
+- [Record entropy](research/RECORD-ENTROPY.md): for any fixed modulus, knowing which record crossed a logarithmically sampled height reveals asymptotically no information about the height’s residue. The position within the jump matters.
+- [Scored exterior powers](research/SCORED-SURVIVAL.md) detect which seeds reach each exit above a ceiling. A proposed upper bound using prime weights gives no saving even on 504, which reaches zero in ten steps. The growing edges defeating it balance every prime exponent but do not form a path.
+
+### Growth criteria and their limits
+
+- [A multiple of 3 in every adjacent pair](research/THREE-COVERAGE.md) forces at least quadratic growth on an even tail above 6. When both terms miss 3, [recovering 3 later](research/LOSS-EXCURSIONS.md) can still leave a net loss. A [count modulo 7](research/SEVEN-FREQUENCY.md) bounds the losses between certain residue changes but not their frequency.
+- [Truncated Vojta inequalities](research/VOJTA-LOSS-FREQUENCY.md) constrain certain square-factor losses and [joint number-field spectra](research/TENSOR-PRIME-SWITCHES.md) constrain switches between long repeated prime-cofactor patterns. Both arguments are conditional and neither covers arbitrary changing factors.
+
+### What follows for 276
+
+The FactorDB snapshots used here reach index 2170, starting at index 0. The [next five terms must set records](research/276-COVERAGE.md). Term 2171 has 217 digits, starts with `11149210` and ends in `4`. [None of indices 2171–2177 can revisit indices 0–1664](research/276-RETURNS.md). These are deductions about later terms, not a new complete term or evidence of divergence.
+
 ## Milestones
 
 1. **PR #1 — interactive research site:** adapt the supplied Aliquot HTML explorer, add the standard q5m research header/footer, and establish testing/hosting at the requested `aliquot.q5m.ai` hostname. This is a development milestone, not a production release.
@@ -66,18 +87,6 @@ For positive integers, s(n) is the sum of the proper positive divisors of n. The
 
 [Can 276 keep the current factors of 3 and 11?](research/276-SUPPLIERS.md) An updated export verifies the orbit through 2169. The known divisors force membership in $6\bmod12$ through 2172, but two closely matched comparison numbers give different outcomes for renewal. A congruence invariant using a fixed list of prime divisors cannot certify perpetual growth, even with unbounded precision.
 
-[Five more records beyond the exact 276 prefix](research/276-COVERAGE.md): a new export verifies the orbit through 2170. Term 2171 is the first with 217 digits, beginning `11149210` and ending `4`. The orbit sets records through 2175 and must cross $2.989\times10^{216}$ before a drop. The exact value at 2171 remains unknown here.
-
-[How far could 276 fall?](research/276-RETURNS.md) None of steps 2171–2177 can revisit any of indices 0–1664. A new prime label still leaves a 142-digit composite at 2170. A separate growth criterion can tolerate consecutive misses of 3 and certain isolated odd terms; no permanent growth is established.
-
-[Does recovering 3 cover the loss?](research/LOSS-EXCURSIONS.md) Not always. When the return to `6 mod 12` comes from a multiple of 12, exactly one edge missing 3 at both ends still forces growth. Two isolated such edges can cost over 10%. From step 2174 of 276, if the path stays even, each recovery of 3 lands on a multiple of 12 and no three consecutive terms miss 3, it cannot revisit indices 0–2170 before 2188. These conditions are not established for 276.
-
-[How often can costly losses recur?](research/SEVEN-FREQUENCY.md) Two losses can exhaust a three-level count modulo 7 and force recovery through a multiple of 28. This gives a sufficient escape test from adjacent residues modulo 84. On 276 it charges nothing from step 636 to 2174 despite 120 double misses. The future rate and evenness remain unknown.
-
-[Using the new truncated Vojta inequality on a whole block](research/VOJTA-LOSS-FREQUENCY.md): under that theorem and explicit restrictions on the other terms, frequent losses from `2r²p` with a large square factor would force one polynomial relation to recur. The argument does not bound the frequent-loss case for prime partners alone, or establish those restrictions on 276.
-
-[Switches between repeated prime losses](research/TENSOR-PRIME-SWITCHES.md): a joint trace on arithmetic tensor curve covers gives a conditional obstruction to switching between long runs of two different recovery patterns, independent of the size of the prime partners. A verified six-step example loses over 65% with both primes in the charged class 73 modulo 84. No general frequency bound follows.
-
 [Can a higher return keep restarting?](research/SIX-28-HIGHER-RETURN.md) On 276, terms 8 and 44 meet the same prime-and-divisor condition. A two-step rule for returning to that condition works twice on one seed, but each restart consumes a finite power of 3. A different seed makes a higher return and then reaches zero without ever meeting the condition again.
 
 Run the bounded experiment with `python3 -m aliquot scan-six --bound 100000`. Its code and results stay outside the served `site/` directory. Tests reproduce the [committed report](research/results/driver-six-100000.json).
@@ -97,18 +106,6 @@ No proof or disproof is claimed. Repository creation and project registration do
 [Trying to force equality](research/EXACT-SUPPLIER-EQUALITY.md) shows why the local prime-selection conditions conflict with exact iteration. Two alternatives also fail: recycling primes at a fixed delay, and choosing factors within bounded additive errors of finitely many geometric growth patterns. Unrestricted equality remains open.
 
 [An endpoint test for the same equality](research/SUPPLIER-ENDPOINT.md) keeps only the first prime pair fixed. If more than seven eighths of the formal paths can end with the same fractional part for arbitrarily long tests, that pair starts a genuine escaping orbit. No such pair is established. Letting the first pair vary can give 100% agreement without a single correct transition between the listed pairs.
-
-[Scored exterior powers and survival](research/SCORED-SURVIVAL.md) encode exactly which seeds reach each exit above a ceiling. A proposed bound using prime weights gives no saving even on 504, which reaches zero in ten steps. The edges defeating it are genuine and their prime-exponent changes balance, but their endpoints do not join.
-
-[One polynomial for the exact orbit](research/SINGLE-FOLD-ORBITS.md) shows that no fixed algebraic curve in step number and value can account for a positive fraction of arbitrarily long intervals on an escape. Conditional on the single-fold and height manuscripts, the proposed geometric test nevertheless gives false positives even at large prime seeds: fixing the seed after taking the Zariski closure of genuine computations loses information.
-
-[Testing the spectral kernel of the entire map](research/SPECTRAL-KERNEL.md) gives a uniform bound for continuous tests of residues and normalized time. It also shows why the bound does not settle the problem: two maps have the same closed graph in those measurements and the same fixed-depth statistics as the aliquot map, yet only one has an escaping orbit. Neither comparison map is the aliquot map.
-
-[Testing a whole orbit on the nonzero zeta frequencies](research/SYNTHETIC-ALIQUOT.md) uses synthetic arithmetic cohomology conditionally. One fixed smooth test with polynomial amplification recovers the endpoint ratio for every fixed seed, but does not bound it. For changing seeds, actual blocks with nearly identical sizes, residues and near-doubling steps can have opposite spectral limits.
-
-[Bounding the amplified test using actual successors](research/SYNTHETIC-SUCCESSORS.md) isolates a correlation between steps far apart in time and value. The arithmetic bound gives an explicit threshold for escape; the comparison with a quadratic test on zeta zeros is conditional. No fixed-seed upper bound on that correlation is proved.
-
-[Trying to force the signal at 3](research/THREE-COVERAGE.md) gives a sufficient condition for escape: an even orbit above 6 with a multiple of 3 in every adjacent pair grows at least quadratically, despite possible decreases. A more flexible lower bound tolerates consecutive misses. Its finite success on 276 does not establish escape.
 
 ## Python math and local verification
 

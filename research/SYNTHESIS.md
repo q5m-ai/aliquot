@@ -7,6 +7,8 @@ We can also exclude several simple invariant and prime-cofactor templates.
 general escaping orbit into a contradiction. No solution, divergent seed, or
 historical novelty is claimed.**
 
+For the [fixed-seed program](../README.md#the-fixed-seed-research-program), start with [the tests of the entire transformation](#testing-the-entire-transformation). They distinguish necessary conditions on every escape from sufficient conditions not known to persist on any one orbit.
+
 This is the reading guide for notebooks 01–20, the composite-renewal follow-up,
 and the literature audit.
 [Notebook 08](EXPONENT-VECTORS.md) adds an exponent-vector research program:
@@ -566,11 +568,21 @@ would simply restate the missing theorem.
 
 ### Testing the entire transformation
 
+**What would have to hold on every escape?** Under the stated synthetic cohomology and zeta hypotheses, [one amplified spectral test](SYNTHETIC-ALIQUOT.md) recovers the endpoint ratio on a fixed seed. The separate [arithmetic bound on actual successors](SYNTHETIC-SUCCESSORS.md) shows without RH that the centered prime-power correlation over pairs far apart in both time and value has liminf at least $81/800000$ on any escape. Bounded orbits have zero such correlation eventually. A subsequence bounded in the limit by $1/10000$ for every seed would suffice. The difficulty is repeated use of the same prime power at distant steps.
+
+**Could one seed sustain that signal?** [Coverage by multiples of 3](THREE-COVERAGE.md) would suffice under the even-tail and size conditions there. But the [loss estimates](LOSS-EXCURSIONS.md) and [frequency count](SEVEN-FREQUENCY.md) do not establish the needed rate. Even the [forced records on 276](276-COVERAGE.md) and [exclusions of early returns](276-RETURNS.md) control only finite portions of the path.
+
+**What gets lost in the global tests?** The following arguments make no assumptions on the parity, speed or prime pattern of a hypothetical escape.
+
+[Record entropy](RECORD-ENTROPY.md) tests the coverage argument from *Bounded-Step Walks on Gaussian Primes*. Knowing which jump crossed a logarithmically sampled threshold reveals asymptotically no information about that threshold modulo any fixed integer. A bound on the information cost of the displacement would itself require a lower bound on record entropy. This says nothing comparable for arbitrary growing moduli.
+
 [Scored exterior powers](SCORED-SURVIVAL.md) turn the true transition columns into a weighted first-exit test with a tensor-copy error uniform in the ceiling. Keeping the exits separate counts the least seed of each escaping component in the limit. An unrestricted price bound is exact, but the separable version pays the entire exit weight even for the terminating seed 504. Distinct growing edges balance every prime exponent without forming one path. A second obstruction covers coordinatewise nonincreasing prices on fixed future windows within fixed residue classes.
 
 [The exact orbit as a Diophantine equation](SINGLE-FOLD-ORBITS.md) separates an unconditional arithmetic restriction from a conditional geometric obstruction. On every escape the times when the step number and value lie on any fixed algebraic curve have zero upper Banach density. The single-fold construction gives one complete nonnegative witness per surviving step. On escape, integral-point finiteness would force a subvariety not of log general type projecting densely onto time, value and two machine coordinates. But the truncated height inequality and invariance of log volume imply that this geometry is present even for sufficiently large primes if we first take the Zariski closure of the genuine computations over all seeds. At a prime only two actual witnesses exist.
 
 [The bounded spectral kernel](SPECTRAL-KERNEL.md) detects even one escaping component at a unit phase of infinite order. But taking the closed graph in all residues, all Mellin phases and the step ratio admits every positive $k\sigma(n)-n$ in place of $s(n)$. Two sparse modifications have that same closed graph but give opposite answers for the bounded kernel. For each fixed depth they agree with the true map through that depth on a density-one set of starts. This also obstructs using uniform bounds on normalized arithmetic tensor curve time readings alone, conditional on Papers II and IV. A fixed-seed weighted defect distinguishes the two situations; no lower bound for every seed of the true map is known here.
+
+**Stopping point.** With all exits merged, the scored determinant is zero if there is no exit and otherwise is the inverse square of the least exiting seed. An independent bound forcing that score to zero as the ceiling grows would rule out even one escape. Evaluating it by tracing all the paths merely reformulates the question. None of the approaches above provides the bound or proves a positive limiting score.
 
 ### Network follow-up: stop at the missing merger mechanism
 
